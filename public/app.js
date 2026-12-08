@@ -5,7 +5,7 @@ import {
   promenadeSkySVG,
   promenadeCoupleSVG,
   autoRickshawSVG,
-} from '/svg-art.js?v=11';
+} from '/svg-art.js?v=12';
 
 // ==========================================================================
 // STATE

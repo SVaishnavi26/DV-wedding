@@ -166,8 +166,8 @@ textarea {
    PROMENADE HERO & FINALE STAGE
    ========================================================================== */
 .street {
-  --cw: min(calc(54svh * .7609), 90vw, 370px);
-  --ch: calc(var(--cw) / .7609);
+  --cw: min(calc(54svh * .8149), 92vw, 390px);
+  --ch: calc(var(--cw) / .8149);
   position: relative;
   height: 100svh;
   min-height: 600px;
@@ -545,18 +545,18 @@ textarea {
 }
 
 .sign.l {
-  left: 12.6%;
-  top: 43.5%;
-  width: 30.2%;
-  height: 17.1%;
+  left: 18.1%;
+  top: 43.6%;
+  width: 28.2%;
+  height: 17%;
   transform: rotate(-2deg);
 }
 
 .sign.r {
-  left: 54.5%;
-  top: 43.3%;
-  width: 30.5%;
-  height: 17.1%;
+  left: 57.2%;
+  top: 43.4%;
+  width: 28.5%;
+  height: 17%;
   transform: rotate(1.2deg);
 }
 
@@ -2295,7 +2295,7 @@ textarea {
 /* Small / Short Screens */
 @media (max-height: 640px) {
   .street {
-    --cw: min(calc(48svh * .7609), 88vw);
+    --cw: min(calc(48svh * .8149), 88vw);
   }
   .sky {
     top: 4%;

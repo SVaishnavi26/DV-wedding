@@ -755,12 +755,12 @@ export function promenadeCoupleSVG({ isFinale = false } = {}) {
   // Custom hand-painted storybook character cutouts matching Vaishnavi & Dinesh
   return `
   <div class="who g" aria-hidden="true">
-    <img class="body" src="/images/couple-bride.png" alt="Vaishnavi" />
+    <img class="body" src="/images/couple-bride.png?v=2" alt="Vaishnavi" />
     ${isFinale ? '' : '<i class="cue" id="cueG" aria-hidden="true"></i>'}
   </div>
 
   <div class="who b" aria-hidden="true">
-    <img class="body" src="/images/couple-groom.png" alt="Dinesh" />
+    <img class="body" src="/images/couple-groom.png?v=2" alt="Dinesh" />
     ${isFinale ? '' : '<i class="cue" id="cueB" aria-hidden="true"></i>'}
   </div>
   ${isFinale ? '' : '<div class="hearts" aria-hidden="true"><i>&#9829;</i><i>&#9829;</i><i>&#9829;</i></div>'}
