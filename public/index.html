@@ -5,444 +5,321 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dinesh Weds Vaishnavi | Wedding Invitation — 25 February 2027</title>
-
-  <!-- WhatsApp / OpenGraph Rich Invitation Preview -->
-  <meta property="og:title" content="DINESH WEDS VAISHNAVI — Wedding Invitation" />
-  <meta property="og:description"
-    content="With the blessings of our families, we cordially invite you to celebrate our wedding on 25 February 2027 at Aishwaryaa Mahal A/C, Madurai." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#FDF8F5" />
-
-  <!-- Traditional Royal Typography -->
+  <meta name="description"
+    content="With the blessings of our families — you are warmly invited to celebrate the wedding of Dinesh &amp; Vaishnavi on 25 February 2027 at Aishwaryaa Mahal, Madurai." />
+  <meta name="theme-color" content="#b83b4e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fredoka:wght@400;500;600;700&family=Sacramento&display=swap"
     rel="stylesheet" />
-
-  <link rel="stylesheet" href="/styles.css?v=17" />
+  <link rel="stylesheet" href="/styles.css?v=23" />
 </head>
 
 <body>
-  <!-- Subtle Floating Flower-Petal Layer -->
+  <!-- Subtle Floating Petals Layer for Ambient Celebrations -->
   <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
-  <!-- Sparkle Burst FX Layer -->
   <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
-  <!-- Background Audio Element (User-controlled, never forced autoplay) -->
-  <audio id="bg-audio" loop preload="none"></audio>
+  <!-- Persistent Audio Element (User-Initiated Playback Only — Starts on First Interaction or Toggle) -->
+  <audio id="bg-audio" preload="metadata" loop src="/audio/wedding-melody.wav"></audio>
 
-  <!-- Floating Traditional Music Player (Bottom-Right, persists across all views) -->
-  <div class="music-widget" id="music-widget">
-    <button id="music-toggle-btn" class="music-btn" type="button" aria-label="Play traditional wedding music"
-      aria-pressed="false" title="Play / Pause Wedding Melody">
-      <span class="music-ring" aria-hidden="true"></span>
-      <span class="music-icon" id="music-icon-play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
-        </svg>
-      </span>
-      <span class="music-icon hidden" id="music-icon-pause" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-        </svg>
-      </span>
-      <span class="music-label" id="music-btn-label">Music</span>
-    </button>
-    <div class="music-tooltip" id="music-tooltip" role="status" aria-live="polite"></div>
+  <button id="music-toggle-btn" class="ib-music" type="button" aria-label="Play traditional wedding music"
+    aria-pressed="false" title="Play / Pause Wedding Music">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sr-only" id="music-btn-label">Music</span>
+  </button>
+  <div id="music-tooltip" class="music-tooltip" role="status" aria-live="polite">
+    Tap to play wedding music
   </div>
 
   <!-- =========================================================
-       VIEW 1: OPENING SCREEN ("YOU'RE INVITED · TAP TO ENTER")
+       VIEW 1: PROMENADE STORY INVITATION (/)
        ========================================================= -->
-  <section id="opening-screen" class="opening-screen" aria-label="Wedding Welcome Screen">
-    <div id="floral-corner-left" class="floral-corner tl" aria-hidden="true"></div>
-    <div id="floral-corner-right" class="floral-corner tr" aria-hidden="true"></div>
+  <div id="app" class="promenade-shell">
 
-    <div class="firefly-layer" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
+    <!-- HERO: PROMENADE PLACARDS & AUTO-RICKSHAW INTRO -->
+    <section id="hero" class="street s-idle" aria-label="Dinesh and Vaishnavi Promenade Introduction">
+      <div class="backdrop" id="hero-sky-slot"></div>
+      <div class="petals" id="hero-petals" aria-hidden="true"></div>
 
-    <div class="tap-enter-stage" id="seal-medallion-btn">
-      <div id="reaching-hands-slot" class="reaching-hands-slot"></div>
+      <div class="sky">
+        <div class="typed">
+          <span class="std">Save the Date</span>
+          <h1 class="names" id="opening-couple-title">Dinesh <em>&amp;</em> Vaishnavi</h1>
+          <span class="line" id="typed" aria-hidden="true"></span>
+          <span class="sr-only">are getting married</span>
+        </div>
+        <p class="hero-date-sub">25 February 2027 &middot; Madurai</p>
+      </div>
 
-      <p class="tap-invited-heading">YOU’RE INVITED</p>
+      <div id="couple" class="couple" data-mood="0">
+        <div id="hero-couple-art"></div>
+        <button type="button" class="sign l" id="signL" aria-label="Tap left placard to continue story">
+          <span class="face"><b id="txtL">SHHH...</b></span>
+        </button>
+        <button type="button" class="sign r" id="signR" aria-label="Tap right placard to continue story">
+          <span class="face"><b id="txtR">TAP US!</b></span>
+        </button>
+      </div>
 
-      <button id="open-invitation-btn" class="tap-enter-btn" type="button">
-        <span>• TAP TO ENTER •</span>
-      </button>
-    </div>
-  </section>
+      <div id="auto" class="auto" aria-hidden="true">
+        <div id="hero-auto-slot"></div>
+        <span class="puff p1"></span>
+        <span class="puff p2"></span>
+        <span class="honk">beep beep!</span>
+      </div>
 
-  <!-- =========================================================
-       VIEW 2: MAIN WEDDING INVITATION WEBSITE
-       ========================================================= -->
-  <div id="main-invitation" class="main-invitation hidden">
-    <main>
-      <!-- HERO SECTION (Matching Video Opening Story Screen) -->
-      <section id="hero-welcome" class="section hero-welcome-section">
-        <div id="hero-floral-left" class="floral-corner tl hero-fc" aria-hidden="true"></div>
-        <div id="hero-floral-right" class="floral-corner tr hero-fc" aria-hidden="true"></div>
+      <div class="tap-hint" id="tapHint">
+        <span class="hand" aria-hidden="true">&#128070;</span> Tap a placard to begin
+      </div>
 
-        <div class="container hero-welcome-inner">
-          <p class="hero-top-eyebrow" id="opening-blessing">Together With Their Families</p>
+      <div class="scroll-hint" id="scrollHint" hidden>
+        Follow the route<i></i>
+      </div>
 
-          <h1 class="op-script-title hero-script-names" id="opening-couple-title">
-            <span>Dinesh</span>
-            <em class="script-amp">&amp;</em>
-            <span>Vaishnavi</span>
-          </h1>
+      <button type="button" class="replay" id="replay" hidden>&#8635; Replay</button>
+    </section>
 
-          <div class="hero-mini-heart" aria-hidden="true">💗</div>
-          <p class="hero-honour-line">
-            Request the honour of your presence at the celebration of their wedding.
+    <!-- MAIN INVITATION CONTENT BELOW THE FOLD -->
+    <main id="main-invitation">
+
+      <!-- 1. POSTCARD INVITATION CARD -->
+      <section id="invite" class="sec reveal" aria-label="Formal Wedding Invitation">
+        <div class="postcard">
+          <div class="om-vinayagar-slot" id="om-vinayagar-slot"></div>
+          <p class="pc-bless" id="opening-blessing">With the blessings of our families</p>
+          <p class="pc-note">Shubha Vivaha Patrika &middot; Madurai</p>
+
+          <figure class="invite-arch-artwork">
+            <img src="/images/couple-invitation-arch.jpg"
+              alt="Dinesh and Vaishnavi watercolor floral arch swing illustration" />
+          </figure>
+
+          <div class="families">
+            <div>
+              <h2 class="ib-fam-name" id="groom-display-name">Dinesh</h2>
+              <p class="ib-fam-par" id="groom-parents">R Nagasubramanian &amp; N Sharmila</p>
+            </div>
+            <div class="ib-fam-amp" aria-hidden="true">&amp;</div>
+            <div>
+              <h2 class="ib-fam-name" id="bride-display-name">Vaishnavi</h2>
+              <p class="ib-fam-par" id="bride-parents">L Sridhar &amp; C Anuradha</p>
+            </div>
+          </div>
+
+          <p class="pc-lead" id="invitation-lead">
+            With immense joy and the blessings of our elders, we cordially invite you to grace the auspicious occasion
+            of
+            the wedding of Dinesh &amp; Vaishnavi.
           </p>
 
-          <div class="hero-couple-portrait-wrap">
-            <img class="hero-couple-img" src="/images/couple-opening-avatar.jpg"
-              alt="Dinesh and Vaishnavi wedding illustration" />
+          <!-- Formal Muhurtham Date & Venue -->
+          <div class="pc-when">
+            <span class="mw-name">SUBHA MUHURTHAM</span>
+            <strong class="mw-date">Thursday, 25 February 2027 &middot; 9:30 AM IST</strong>
+            <span class="mw-venue">Aishwaryaa Mahal &middot; Madurai</span>
           </div>
 
-          <a href="#invitation" class="hero-scroll-chevron" data-scroll-target="invitation"
-            aria-label="Scroll to wedding invitation">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
+          <p class="pc-quote">&ldquo;Two hearts, one beautiful journey,
+            a lifetime of togetherness.&rdquo;</p>
+          <p class="pc-line">We cannot wait to celebrate this joyous beginning with you.</p>
         </div>
       </section>
 
-      <!-- SECTION 4: FAMILY BLESSINGS WHITE CARD + OM & VINAYAGAR + SCRATCH DATE -->
-      <section id="invitation" class="section invitation-section">
-        <div class="container">
-          <div class="cute-white-card invitation-card reveal">
-            <!-- Small Om & Lord Vinayagar Emblem at Top -->
-            <div id="om-vinayagar-slot" class="om-vinayagar-slot"></div>
+      <!-- 2. COUNTDOWN PLACARDS (Always Single Row on Mobile & Desktop) -->
+      <section id="cdSec" class="sec reveal" aria-label="Wedding Countdown">
+        <h2 class="title">Counting down</h2>
+        <p class="sub">Until the sacred knots are tied in Madurai</p>
 
-            <p class="invitation-lead" id="invitation-lead">
-              With immense joy and the blessings of our elders, we cordially invite you to grace the auspicious occasion
-              of the wedding of
+        <div id="countdown-grid" class="cd-row" aria-live="off">
+          <div class="ib-cd-unit">
+            <b id="cd-days">00</b>
+            <span>Days</span>
+          </div>
+          <div class="ib-cd-unit">
+            <b id="cd-hours">00</b>
+            <span>Hours</span>
+          </div>
+          <div class="ib-cd-unit">
+            <b id="cd-minutes">00</b>
+            <span>Minutes</span>
+          </div>
+          <div class="ib-cd-unit">
+            <b id="cd-seconds">00</b>
+            <span>Seconds</span>
+          </div>
+        </div>
+
+        <div id="countdown-arrived" class="ib-cd-done hidden" role="status">
+          <strong>THE DAY HAS ARRIVED!</strong>
+          <p>Today, Dinesh &amp; Vaishnavi begin their forever.</p>
+        </div>
+
+        <p class="cd-date">25 February 2027 &middot; 9:30 AM IST</p>
+
+        <div class="ib-actions">
+          <button id="save-calendar-btn" type="button" class="ib-btn primary">
+            <span aria-hidden="true">&#128197;</span> Save Muhurtham to Calendar
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. THE ROUTE (SCROLL-DRIVEN MOVING AUTO TIMELINE) -->
+      <section id="route" class="sec reveal" aria-label="Wedding Celebrations Route">
+        <h2 class="title">The route</h2>
+        <p class="sub">Five auspicious celebrations along our Madurai wedding trail</p>
+
+        <div class="road" id="road">
+          <div class="lane" aria-hidden="true">
+            <div class="fill"></div>
+          </div>
+          <div class="mini" id="mini" aria-hidden="true"></div>
+          <ol class="stops" id="events-timeline"></ol>
+        </div>
+
+        <p class="road-end">Forever begins in here &hearts;</p>
+      </section>
+
+      <!-- 4. MOMENTS GALLERY ON A STRING + LIGHTBOX -->
+      <section id="gallery" class="sec reveal" aria-label="Our Beautiful Moments Gallery">
+        <h2 class="title">Our Beautiful Moments</h2>
+        <p class="sub">Cherished memories pinned along our promenade</p>
+        <div class="line" aria-hidden="true"></div>
+
+        <div class="carousel-wrapper promenade-carousel">
+          <button id="spotlight-prev" class="carousel-arrow prev" type="button"
+            aria-label="Previous photo">&lsaquo;</button>
+          <div class="carousel-viewport">
+            <div id="multi-carousel-track" class="carousel-track"></div>
+          </div>
+          <button id="spotlight-next" class="carousel-arrow next" type="button"
+            aria-label="Next photo">&rsaquo;</button>
+        </div>
+
+        <div class="carousel-footer-controls">
+          <div id="spotlight-dots" class="spotlight-dots" role="tablist" aria-label="Gallery slides"></div>
+          <div class="gallery-progress-bar" aria-hidden="true"><span id="gallery-progress-bar"></span></div>
+        </div>
+      </section>
+
+      <!-- 5. VENUE ROAD SIGN (CLEAN — NO PHOTO / NO AC CHIP / NO DATE CHIP) -->
+      <section id="venue" class="sec reveal" aria-label="Wedding Venue Road Sign">
+        <h2 class="title">Follow the signs</h2>
+        <p class="sub">Where all our wedding celebrations unfold</p>
+
+        <div class="signs">
+          <article class="ib-venue">
+            <div class="ib-venue-for">ALL WEDDING CELEBRATIONS</div>
+            <h3 class="ib-venue-name" id="venue-name">Aishwaryaa Mahal</h3>
+            <p class="ib-venue-addr" id="venue-address">
+              1/1180, Aishwaryaa Mahal Building,<br />
+              CSI Church, Alagar Kovil Main Rd,<br />
+              near RC School, opposite Kadachanendhal,<br />
+              Madurai, Tamil Nadu 625104
             </p>
-
-            <div class="couple-showcase">
-              <div class="parents-grid cute-parents-stack">
-                <div class="parent-card">
-                  <h2 class="partner-name-heading">Dinesh</h2>
-                  <span class="parent-role">With the loving blessings of</span>
-                  <p class="parent-names" id="groom-parents">R Nagasubramanian &amp; N Sharmila</p>
-                </div>
-
-                <div class="parent-divider cute-heart-sep" aria-hidden="true">💗</div>
-
-                <div class="parent-card">
-                  <h2 class="partner-name-heading">Vaishnavi</h2>
-                  <span class="parent-role">With the loving blessings of</span>
-                  <p class="parent-names" id="bride-parents">L Sridhar &amp; C Anuradha</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive Scratch-to-Reveal Wedding Date -->
-            <div class="scratch-section-wrap">
-              <span class="scratch-eyebrow">Save Our Auspicious Date</span>
-              <div class="scratch-card-box" id="scratch-date-box">
-                <div class="scratch-underlay">
-                  <span class="scratch-revealed-tag">Subha Muhurtham</span>
-                  <strong class="scratch-revealed-date">Thursday, 25 February 2027</strong>
-                  <span class="scratch-revealed-time">9:30 AM IST · Madurai</span>
-                </div>
-                <canvas id="date-scratch-canvas" class="scratch-canvas"
-                  aria-label="Scratch gold foil to reveal the wedding date"></canvas>
-              </div>
-              <button id="scratch-reveal-btn" type="button" class="scratch-fallback-btn">
-                Tap here if you prefer instant reveal
+            <div class="ib-actions">
+              <a id="venue-maps-btn" href="https://share.google/63CjVdw3Qqv08jNJc" target="_blank"
+                rel="noopener noreferrer" class="ib-btn primary">
+                GET DIRECTIONS
+              </a>
+              <button id="copy-address-btn" type="button" class="ib-btn">
+                <span>Copy Address</span>
               </button>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
-      <!-- SECTION 5: LIVE WEDDING COUNTDOWN ("Counting Down to Forever") -->
-      <section id="countdown" class="section countdown-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <h2 class="section-title cute-section-title">Counting Down to Forever</h2>
-          </div>
-
-          <div id="countdown-grid" class="countdown-grid reveal" aria-live="polite">
-            <div class="countdown-unit">
-              <div class="countdown-arch">
-                <span class="countdown-value" id="cd-days">--</span>
-              </div>
-              <span class="countdown-label">DAYS</span>
-            </div>
-            <div class="countdown-unit">
-              <div class="countdown-arch">
-                <span class="countdown-value" id="cd-hours">--</span>
-              </div>
-              <span class="countdown-label">HOURS</span>
-            </div>
-            <div class="countdown-unit">
-              <div class="countdown-arch">
-                <span class="countdown-value" id="cd-minutes">--</span>
-              </div>
-              <span class="countdown-label">MINUTES</span>
-            </div>
-            <div class="countdown-unit">
-              <div class="countdown-arch">
-                <span class="countdown-value" id="cd-seconds">--</span>
-              </div>
-              <span class="countdown-label">SECONDS</span>
-            </div>
-          </div>
-
-          <div id="countdown-arrived" class="countdown-arrived hidden" role="status">
-            <h3>THE DAY HAS ARRIVED!</h3>
-            <p>Today, Dinesh &amp; Vaishnavi begin their forever.</p>
-          </div>
-
-          <div class="calendar-cta-wrap reveal">
-            <button id="save-calendar-btn" type="button" class="btn-outline-gold btn-save-cal">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"
-                aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-              <span>Save Muhurtham to Calendar</span>
+      <!-- 6. RSVP NOTICE BOARD -->
+      <section id="rsvp" class="sec reveal" aria-label="RSVP Section">
+        <div class="board">
+          <h2 class="title">Kindly Reply</h2>
+          <p class="sub">
+            Your presence and warm blessings are the greatest gift for us. Tap below to confirm your attendance.
+          </p>
+          <div class="ib-actions">
+            <button id="open-rsvp-page-btn" type="button" class="ib-btn primary" data-route="/rsvp">
+              FILL HERE
             </button>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 6: WEDDING EVENTS AND CEREMONIES -->
-      <section id="celebrations" class="section events-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-eyebrow">Three Days of Tradition &amp; Joy</span>
-            <h2 class="section-title">Our Wedding Celebrations</h2>
-            <div class="kolam-slot" data-kolam></div>
-          </div>
+      <!-- 7. NIGHT PROMENADE FINALE -->
+      <section id="finale" class="street on" aria-label="Night Promenade Finale">
+        <div class="backdrop" id="finale-sky-slot"></div>
+        <div class="lights" aria-hidden="true"></div>
 
-          <div class="timeline-shell">
-            <div class="timeline-progress-track" aria-hidden="true">
-              <span id="timeline-progress-fill" class="timeline-progress-fill"></span>
-            </div>
-            <div id="events-timeline" class="events-timeline"></div>
-          </div>
+        <div class="sky end">
+          <span class="std">See you there!</span>
+          <h2 class="names sm">Dinesh <em>&amp;</em> Vaishnavi</h2>
+          <p class="hash">#DineshWedsVaishnavi &middot; 25 Feb 2027</p>
         </div>
+
+        <div id="finale-couple" class="couple" data-mood="3">
+          <div id="finale-couple-art"></div>
+          <div class="sign l"><span class="face"><b>Thank</b></span></div>
+          <div class="sign r"><span class="face"><b class="accent">You!</b></span></div>
+        </div>
+
+        <div class="auto parked" id="finale-auto-slot" aria-hidden="true"></div>
+
+        <footer class="credits">
+          <p>Looking forward to celebrating every joyful moment with you in Madurai.</p>
+          <p class="cr-music">Music: Mangala Vadyam &middot; Bansuri &amp; Santoor Melody</p>
+          <p class="cr-brand">Dinesh &amp; Vaishnavi &middot; 25 February 2027</p>
+          <p class="cr-powered">
+            <a href="/admin" data-route="/admin">Couple Admin Portal</a>
+          </p>
+        </footer>
       </section>
-
-      <!-- SECTION 7: WEDDING VENUE AND GOOGLE MAPS -->
-      <section id="venue" class="section venue-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-eyebrow">Join Us &amp; Celebrate</span>
-            <h2 class="section-title cute-section-title">The Wedding Venue</h2>
-          </div>
-
-          <div class="cute-white-card venue-showcase-card venue-compact-card reveal">
-            <div class="venue-pin-header" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d45473" stroke-width="2">
-                <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />
-                <circle cx="12" cy="10" r="2.5" />
-              </svg>
-              <span>MADURAI · TAMIL NADU</span>
-            </div>
-
-            <h3 class="cute-cursive-heading venue-cursive-name" id="venue-name">Aishwaryaa Mahal</h3>
-
-            <div class="venue-address-box">
-              <span class="venue-address-label">Venue Address</span>
-              <address class="venue-address cute-venue-address" id="venue-address">
-                1/1180, Aishwaryaa Mahal Building,<br />
-                CSI Church, Alagar Kovil Main Rd,<br />
-                near RC School, opposite Kadachanendhal,<br />
-                Madurai, Tamil Nadu 625104
-              </address>
-            </div>
-
-            <div class="venue-actions cute-venue-actions">
-              <a id="venue-maps-btn" href="https://share.google/63CjVdw3Qqv08jNJc" target="_blank"
-                rel="noopener noreferrer" class="btn-pink-pill">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-                  aria-hidden="true">
-                  <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-                <span>GET DIRECTIONS</span>
-              </a>
-
-              <button id="copy-address-btn" type="button" class="btn-outline-gold">
-                <span>Copy Address</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 8: COUPLE PHOTO GALLERY (SINGLE MULTI-PHOTO AUTO-TRANSITIONING SHOWCASE) -->
-      <section id="gallery" class="section gallery-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-eyebrow">Cherished Memories</span>
-            <h2 class="section-title">Our Beautiful Moments</h2>
-            <div class="kolam-slot" data-kolam></div>
-            <p class="section-subtitle">
-              Frames transition automatically · Click any frame to enlarge
-            </p>
-          </div>
-
-          <div class="spotlight-wrapper reveal">
-            <div class="spotlight-frame royal-card" id="gallery-spotlight" role="region"
-              aria-label="Couple moments gallery">
-              <div class="card-corner tl" aria-hidden="true"></div>
-              <div class="card-corner tr" aria-hidden="true"></div>
-              <div class="card-corner bl" aria-hidden="true"></div>
-              <div class="card-corner br" aria-hidden="true"></div>
-
-              <div class="multi-carousel-viewport">
-                <div id="multi-carousel-track" class="multi-carousel-track">
-                  <!-- Populated dynamically with multiple visible frames -->
-                </div>
-                <div class="gallery-progress-track" aria-hidden="true">
-                  <span id="gallery-progress-bar" class="gallery-progress-bar"></span>
-                </div>
-              </div>
-
-              <div class="spotlight-controls">
-                <button id="spotlight-prev" type="button" class="spotlight-nav-btn"
-                  aria-label="Previous moments">‹</button>
-                <div id="spotlight-dots" class="spotlight-dots" aria-label="Slide indicators"></div>
-                <button id="spotlight-next" type="button" class="spotlight-nav-btn" aria-label="Next moments">›</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 9: RSVP CALL-TO-ACTION -> NAVIGATES TO SEPARATE /rsvp PAGE -->
-      <section id="rsvp" class="section rsvp-section">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-eyebrow">Kindly Respond</span>
-            <h2 class="section-title">We Would Love to Have You With Us</h2>
-            <div class="kolam-slot" data-kolam></div>
-          </div>
-
-          <div class="rsvp-invite-card royal-card reveal">
-            <div class="card-corner tl" aria-hidden="true"></div>
-            <div class="card-corner tr" aria-hidden="true"></div>
-            <div class="card-corner bl" aria-hidden="true"></div>
-            <div class="card-corner br" aria-hidden="true"></div>
-
-            <div class="rsvp-envelope-emblem" aria-hidden="true">
-              <svg viewBox="0 0 96 68" width="84" height="60" fill="none">
-                <rect x="4" y="10" width="88" height="54" rx="8" fill="#FFFDF8" stroke="#C99E38" stroke-width="2" />
-                <path class="envelope-flap" d="M6 12 L48 42 L90 12" stroke="#C99E38" stroke-width="2" fill="#F6EFDF" />
-                <circle cx="48" cy="39" r="10" fill="#B5445A" stroke="#E7C66E" stroke-width="1.5" />
-                <text x="48" y="42.5" text-anchor="middle" fill="#F7E3A1" font-family="Georgia, serif" font-size="8"
-                  font-weight="bold">D&amp;V</text>
-              </svg>
-            </div>
-
-            <p class="rsvp-invite-text">
-              Your gracious presence will make our celebration complete. Please let us know your attendance details on
-              our RSVP page.
-            </p>
-            <a href="/rsvp" id="open-rsvp-page-btn" data-route="/rsvp" class="btn-royal-maroon btn-fill-here">
-              <span>FILL HERE</span>
-              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
-                aria-hidden="true">
-                <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 10: DEEP PLUM "THANK YOU" CLOSING SECTION -->
-      <footer id="closing" class="closing-section cute-thankyou-footer">
-        <div class="container">
-          <div class="closing-card reveal">
-            <h2 class="thankyou-script-heading">Thank You</h2>
-            <p class="closing-quote">
-              “Your presence is the greatest gift, and your blessings are our greatest treasure.”
-            </p>
-            <p class="closing-sub">Looking forward to celebrating with you!</p>
-            <div class="closing-signature thankyou-couple-script">Dinesh &amp; Vaishnavi</div>
-            <p class="closing-date">25 February 2027 · Aishwaryaa Mahal A/C, Madurai</p>
-
-            <div class="footer-admin-bar">
-              <a href="/admin" data-route="/admin" class="admin-portal-link">Couple Admin Portal</a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </main>
   </div>
 
   <!-- =========================================================
-       VIEW 3: SEPARATE RSVP FORM PAGE (/rsvp)
+       VIEW 2: SEPARATE DEDICATED RSVP PAGE (/rsvp)
        ========================================================= -->
-  <section id="rsvp-page" class="rsvp-page hidden" aria-label="RSVP Guest Confirmation Page">
-    <div class="container">
-      <div class="rsvp-page-topbar">
-        <button id="rsvp-back-btn" type="button" class="btn-outline-gold">
-          ← Back to Wedding Invitation
-        </button>
+  <section id="rsvp-page" class="rsvp-page hidden" aria-label="RSVP Form Page">
+    <div class="subpage-container">
+      <div class="subpage-topbar">
+        <button id="rsvp-back-btn" type="button" class="ib-btn">&larr; Back to Invitation</button>
       </div>
 
-      <div class="section-heading">
-        <span class="section-eyebrow">Kindly Respond</span>
-        <h1 class="section-title">We Would Love to Have You With Us</h1>
-        <div class="kolam-slot" data-kolam></div>
-        <p class="section-subtitle">Dinesh &amp; Vaishnavi · 25 February 2027 · Madurai</p>
-      </div>
+      <div class="board">
+        <p class="pc-bless" style="text-align: center;">Kindly Respond</p>
+        <h1 class="title">We Would Love to Have You</h1>
+        <p class="sub">Dinesh &amp; Vaishnavi &middot; 25 February 2027 &middot; Madurai</p>
 
-      <form id="rsvp-form" class="rsvp-card royal-card" novalidate>
-        <div class="card-corner tl" aria-hidden="true"></div>
-        <div class="card-corner tr" aria-hidden="true"></div>
-        <div class="card-corner bl" aria-hidden="true"></div>
-        <div class="card-corner br" aria-hidden="true"></div>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="rsvp-name">Guest Name <span class="req">*</span></label>
+        <form id="rsvp-form" class="rs-form" novalidate>
+          <div class="rs-field">
+            <label class="rs-lab" for="rsvp-name">Guest Name <span class="req">*</span></label>
             <input id="rsvp-name" name="guestName" type="text" required maxlength="100"
               placeholder="Enter your full name" autocomplete="name" />
           </div>
 
-          <div class="form-field">
-            <label for="rsvp-contact">Contact Number <span class="opt">(Optional)</span></label>
+          <div class="rs-field">
+            <label class="rs-lab" for="rsvp-contact">Contact Number <span class="opt">(Optional)</span></label>
             <input id="rsvp-contact" name="contactNumber" type="tel" maxlength="20" placeholder="e.g., +91 98765 43210"
               autocomplete="tel" />
           </div>
 
-          <div class="form-field form-field-full">
-            <span class="field-label">Will you attend? <span class="req">*</span></span>
-            <div class="attendance-options" role="radiogroup" aria-label="Will you attend">
-              <label class="radio-card">
+          <div class="rs-field">
+            <span class="rs-lab">Will you attend? <span class="req">*</span></span>
+            <div class="rs-att" role="radiogroup" aria-label="Will you attend">
+              <label class="rs-opt">
                 <input type="radio" name="attending" value="yes" required />
-                <span class="radio-card-body">
-                  <span class="radio-dot" aria-hidden="true"></span>
-                  <span>Yes, happily!</span>
-                </span>
+                <span>Yes, happily!</span>
               </label>
-              <label class="radio-card">
+              <label class="rs-opt">
                 <input type="radio" name="attending" value="no" required />
-                <span class="radio-card-body">
-                  <span class="radio-dot" aria-hidden="true"></span>
-                  <span>Sorry, unable to attend.</span>
-                </span>
+                <span>Unable to attend</span>
               </label>
             </div>
           </div>
 
-          <div class="form-field" id="guest-count-field">
-            <label for="rsvp-count">Number of Guests Attending <span class="req">*</span></label>
+          <div class="rs-field" id="guest-count-field">
+            <label class="rs-lab" for="rsvp-count">Number of Guests Attending <span class="req">*</span></label>
             <select id="rsvp-count" name="guestCount">
               <option value="1">1 Guest</option>
               <option value="2" selected>2 Guests</option>
@@ -457,67 +334,51 @@
             </select>
           </div>
 
-          <div class="form-field form-field-full">
-            <label for="rsvp-message">Blessings or Message for the Couple <span class="opt">(Optional)</span></label>
+          <div class="rs-field">
+            <label class="rs-lab" for="rsvp-message">Blessings or Message <span class="opt">(Optional)</span></label>
             <textarea id="rsvp-message" name="message" rows="3" maxlength="800"
               placeholder="Write your warm wishes for Dinesh & Vaishnavi..."></textarea>
           </div>
-        </div>
 
-        <div id="rsvp-feedback" class="form-feedback hidden" role="alert"></div>
-        <div id="rsvp-duplicate-actions" class="duplicate-actions hidden">
-          <button id="rsvp-update-btn" type="button" class="btn-outline-gold">Update Existing Response</button>
-        </div>
+          <div id="rsvp-feedback" class="rs-msg hidden" role="alert"></div>
+          <div id="rsvp-duplicate-actions" class="duplicate-actions hidden">
+            <button id="rsvp-update-btn" type="button" class="ib-btn">Update Existing Response</button>
+          </div>
 
-        <div class="form-submit-row">
-          <button id="rsvp-submit-btn" type="submit" class="btn-royal-maroon btn-submit-rsvp">
+          <button id="rsvp-submit-btn" type="submit" class="ib-btn primary rs-send">
             <span>CONFIRM ATTENDANCE</span>
           </button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </section>
 
   <!-- =========================================================
-       VIEW 4: SEPARATE RSVP CONFIRMATION PAGE (/confirmed)
+       VIEW 3: SEPARATE RSVP CONFIRMATION PAGE (/confirmed)
        ========================================================= -->
   <section id="confirmed-page" class="confirmed-page hidden" aria-label="RSVP Confirmation Page">
-    <div class="container">
-      <div class="confirmed-card royal-card">
-        <div class="card-corner tl" aria-hidden="true"></div>
-        <div class="card-corner tr" aria-hidden="true"></div>
-        <div class="card-corner bl" aria-hidden="true"></div>
-        <div class="card-corner br" aria-hidden="true"></div>
-
-        <div class="confirmed-seal" aria-hidden="true">
-          <svg viewBox="0 0 80 80" width="68" height="68" fill="none">
-            <circle cx="40" cy="40" r="36" fill="#B5445A" stroke="#D4AF37" stroke-width="2.5" />
-            <path d="M25 41l10 10 20-22" stroke="#F7E3A1" stroke-width="3.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-
-        <span class="section-eyebrow">RSVP Recorded With Gratitude</span>
-        <h1 class="confirmed-title" id="confirmed-heading">Thank You, Dear Guest!</h1>
-        <p class="confirmed-message" id="confirmed-subtext">
+    <div class="subpage-container">
+      <div class="postcard">
+        <div class="confirmed-seal" aria-hidden="true">&#10003;</div>
+        <p class="pc-bless">RSVP Recorded With Gratitude</p>
+        <h1 class="title" id="confirmed-heading">Thank You, Dear Guest!</h1>
+        <p class="sub" id="confirmed-subtext">
           Your response has been joyfully received by Dinesh, Vaishnavi, and both families.
         </p>
 
         <div class="confirmed-summary" id="confirmed-summary"></div>
 
-        <div class="kolam-slot" data-kolam></div>
-
-        <div class="confirmed-venue-note">
-          <strong>Aishwaryaa Mahal A/C, Madurai</strong>
-          <span>Muhurtham: Thursday, 25 February 2027 · 9:30 AM IST</span>
+        <div class="pc-when" style="margin-top: 16px;">
+          <strong class="mw-name">Aishwaryaa Mahal, Madurai</strong>
+          <p class="mw-venue">Muhurtham: Thursday, 25 February 2027 &middot; 9:30 AM IST</p>
         </div>
 
-        <div class="confirmed-actions">
+        <div class="ib-actions" style="margin-top: 18px;">
           <a href="https://share.google/63CjVdw3Qqv08jNJc" target="_blank" rel="noopener noreferrer"
-            class="btn-royal-maroon">
+            class="ib-btn primary">
             GET DIRECTIONS
           </a>
-          <button id="back-to-invitation-btn" type="button" class="btn-outline-gold">
+          <button id="back-to-invitation-btn" type="button" class="ib-btn">
             Return to Wedding Invitation
           </button>
         </div>
@@ -526,62 +387,64 @@
   </section>
 
   <!-- =========================================================
-       VIEW 5: COUPLE ADMIN PORTAL (/admin)
+       VIEW 4: COUPLE ADMIN PORTAL (/admin)
        ========================================================= -->
   <section id="admin-page" class="admin-page hidden" aria-label="Couple Admin Portal">
-    <div class="container">
+    <div class="admin-container">
       <div class="admin-topbar">
         <div>
-          <span class="section-eyebrow">Private Management</span>
-          <h1 class="admin-title">Dinesh &amp; Vaishnavi · Couple Portal</h1>
+          <p class="pc-bless" style="text-align: left;">Private Management</p>
+          <h1 class="admin-title">Dinesh &amp; Vaishnavi &middot; Couple Portal</h1>
         </div>
         <div class="admin-topbar-actions">
-          <button id="admin-back-btn" type="button" class="btn-outline-gold">View Invitation</button>
-          <button id="admin-logout-btn" type="button" class="btn-royal-maroon hidden">Sign Out</button>
+          <button id="admin-back-btn" type="button" class="ib-btn">View Invitation</button>
+          <button id="admin-logout-btn" type="button" class="ib-btn primary hidden">Sign Out</button>
         </div>
       </div>
 
-      <div id="admin-login-card" class="royal-card admin-login-card">
+      <div id="admin-login-card" class="board admin-login-card">
         <h2>Sign In to Manage Wedding Details</h2>
         <p class="admin-hint">
           Enter the couple passcode to view guest RSVPs, upload engagement &amp; couple photographs, upload your custom
           MP3 melody, or edit family names.
         </p>
-        <form id="admin-login-form" class="admin-login-form">
-          <label for="admin-passcode">Couple Passcode</label>
-          <input id="admin-passcode" type="password" required placeholder="Enter passcode"
-            autocomplete="current-password" />
-          <div id="admin-login-error" class="form-feedback hidden" role="alert"></div>
-          <button type="submit" class="btn-royal-maroon">Unlock Portal</button>
+        <form id="admin-login-form" class="rs-form" style="max-width: 100%; margin: 14px 0 0;">
+          <div class="rs-field">
+            <label class="rs-lab" for="admin-passcode">Couple Passcode</label>
+            <input id="admin-passcode" type="password" required placeholder="Enter passcode"
+              autocomplete="current-password" />
+          </div>
+          <div id="admin-login-error" class="rs-msg err hidden" role="alert"></div>
+          <button type="submit" class="ib-btn primary">Unlock Portal</button>
         </form>
       </div>
 
       <div id="admin-dashboard" class="admin-dashboard hidden">
         <div class="admin-stats-grid" id="admin-stats-grid">
-          <div class="stat-box royal-card">
+          <div class="stat-box board">
             <span class="stat-label">Total Responses</span>
             <strong class="stat-value" id="stat-total-responses">0</strong>
           </div>
-          <div class="stat-box royal-card">
+          <div class="stat-box board">
             <span class="stat-label">Joyfully Attending</span>
             <strong class="stat-value" id="stat-attending">0</strong>
           </div>
-          <div class="stat-box royal-card">
+          <div class="stat-box board">
             <span class="stat-label">Total Headcount</span>
             <strong class="stat-value" id="stat-headcount">0</strong>
           </div>
-          <div class="stat-box royal-card">
+          <div class="stat-box board">
             <span class="stat-label">Unable to Attend</span>
             <strong class="stat-value" id="stat-declined">0</strong>
           </div>
         </div>
 
-        <div class="royal-card admin-panel">
+        <div class="board admin-panel">
           <div class="panel-header">
             <h2>Guest RSVP Responses</h2>
             <div class="panel-actions">
               <input id="admin-rsvp-search" type="search" placeholder="Search guest name or phone..." />
-              <a href="/api/admin/rsvps.csv" class="btn-outline-gold">Export CSV</a>
+              <a href="/api/admin/rsvps.csv" class="ib-btn">Export CSV</a>
             </div>
           </div>
           <div class="table-scroll">
@@ -602,75 +465,76 @@
           </div>
         </div>
 
-        <div class="royal-card admin-panel" id="admin-gallery-panel">
+        <div class="board admin-panel" id="admin-gallery-panel">
           <div class="panel-header">
             <h2>Couple Photo Gallery Uploads</h2>
           </div>
           <form id="admin-photo-form" class="upload-form">
             <div class="form-grid">
-              <div class="form-field">
-                <label for="admin-photo-file">Select Photograph (JPG, PNG, WebP)</label>
+              <div class="rs-field">
+                <label class="rs-lab" for="admin-photo-file">Select Photograph (JPG, PNG, WebP)</label>
                 <input id="admin-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required />
               </div>
-              <div class="form-field">
-                <label for="admin-photo-caption">Caption (Optional)</label>
+              <div class="rs-field">
+                <label class="rs-lab" for="admin-photo-caption">Caption (Optional)</label>
                 <input id="admin-photo-caption" type="text" maxlength="180" placeholder="e.g., Engagement Ceremony" />
               </div>
             </div>
-            <div id="admin-photo-status" class="form-feedback hidden"></div>
-            <button type="submit" class="btn-royal-maroon">Upload Photograph</button>
+            <div id="admin-photo-status" class="rs-msg hidden"></div>
+            <button type="submit" class="ib-btn primary">Upload Photograph</button>
           </form>
           <div id="admin-photo-list" class="admin-photo-list"></div>
         </div>
 
-        <div class="royal-card admin-panel">
+        <div class="board admin-panel">
           <div class="panel-header">
             <h2>Background Wedding Music (MP3 Upload)</h2>
           </div>
           <p class="admin-hint">
-            Current melody: <strong id="admin-current-music">Mangala Vadyam · Bansuri &amp; Santoor Melody</strong>
+            Current melody: <strong id="admin-current-music">Mangala Vadyam &middot; Bansuri &amp; Santoor
+              Melody</strong>
           </p>
           <form id="admin-music-form" class="upload-form">
             <div class="form-grid">
-              <div class="form-field">
-                <label for="admin-music-file">Upload Your Own MP3 / Audio File</label>
+              <div class="rs-field">
+                <label class="rs-lab" for="admin-music-file">Upload Your Own MP3 / Audio File</label>
                 <input id="admin-music-file" type="file" accept=".mp3,.wav,.m4a,.ogg,audio/*" required />
               </div>
-              <div class="form-field">
-                <label for="admin-music-title">Track Title</label>
+              <div class="rs-field">
+                <label class="rs-lab" for="admin-music-title">Track Title</label>
                 <input id="admin-music-title" type="text" maxlength="120"
                   placeholder="e.g., Nadaswaram Wedding Instrumental" />
               </div>
             </div>
-            <div id="admin-music-status" class="form-feedback hidden"></div>
+            <div id="admin-music-status" class="rs-msg hidden"></div>
             <div class="panel-actions">
-              <button type="submit" class="btn-royal-maroon">Upload Music File</button>
-              <button id="admin-music-reset-btn" type="button" class="btn-outline-gold">Restore Default Melody</button>
+              <button type="submit" class="ib-btn primary">Upload Music File</button>
+              <button id="admin-music-reset-btn" type="button" class="ib-btn">Restore Default Melody</button>
             </div>
           </form>
         </div>
 
-        <div class="royal-card admin-panel">
+        <div class="board admin-panel">
           <div class="panel-header">
             <h2>Edit Family Names &amp; Invitation Text</h2>
           </div>
           <form id="admin-config-form" class="upload-form">
             <div class="form-grid">
-              <div class="form-field">
-                <label for="cfg-groom-parents">Groom's Parents' Names</label>
+              <div class="rs-field">
+                <label class="rs-lab" for="cfg-groom-parents">Groom's Parents' Names</label>
                 <input id="cfg-groom-parents" type="text" required maxlength="200" />
               </div>
-              <div class="form-field">
-                <label for="cfg-bride-parents">Bride's Parents' Names</label>
+              <div class="rs-field">
+                <label class="rs-lab" for="cfg-bride-parents">Bride's Parents' Names</label>
                 <input id="cfg-bride-parents" type="text" required maxlength="200" />
               </div>
-              <div class="form-field form-field-full">
-                <label for="cfg-invitation-msg">Invitation Message</label>
+              <div class="rs-field form-field-full">
+                <label class="rs-lab" for="cfg-invitation-msg">Invitation Message</label>
                 <textarea id="cfg-invitation-msg" rows="2" maxlength="300"></textarea>
               </div>
             </div>
-            <div id="admin-config-status" class="form-feedback hidden"></div>
-            <button type="submit" class="btn-royal-maroon">Save Changes</button>
+            <div id="admin-config-status" class="rs-msg hidden"></div>
+            <button type="submit" class="ib-btn primary">Save Changes</button>
           </form>
         </div>
       </div>
@@ -680,17 +544,18 @@
   <!-- =========================================================
        IMAGE ENLARGEMENT LIGHTBOX MODAL
        ========================================================= -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged wedding photograph">
-    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close enlarged view">×</button>
-    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous image">‹</button>
+  <div id="lightbox" class="ib-lightbox hidden" role="dialog" aria-modal="true"
+    aria-label="Enlarged wedding photograph">
+    <button id="lightbox-close" class="ib-lb-close" type="button" aria-label="Close enlarged view">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous image">&lsaquo;</button>
     <div class="lightbox-content">
       <div id="lightbox-media" class="lightbox-media"></div>
       <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
-    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next image">›</button>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next image">&rsaquo;</button>
   </div>
 
-  <script type="module" src="/app.js?v=9"></script>
+  <script type="module" src="/app.js?v=14"></script>
 </body>
 
 </html>

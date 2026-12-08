@@ -481,3 +481,289 @@ export function toranamHeaderSVG() {
     </g>
   </svg>`;
 }
+
+export function promenadeSkySVG(isNight = false) {
+  const id = isNight ? 'night' : 'day';
+  if (isNight) {
+    return `
+    <svg class="backdrop-svg" viewBox="0 0 480 860" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#11162c" />
+          <stop offset="46%" stop-color="#212344" />
+          <stop offset="76%" stop-color="#372947" />
+          <stop offset="100%" stop-color="#22343d" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="860" fill="url(#sky-${id})" />
+      <!-- Stars & crescent moon -->
+      <g fill="#fff5d6" opacity="0.82">
+        <circle cx="58" cy="72" r="1.4" /><circle cx="122" cy="48" r="1.1" /><circle cx="194" cy="95" r="1.5" />
+        <circle cx="290" cy="54" r="1.2" /><circle cx="362" cy="82" r="1.7" /><circle cx="424" cy="60" r="1.2" />
+        <circle cx="88" cy="142" r="1.1" /><circle cx="404" cy="148" r="1.4" /><circle cx="242" cy="128" r="1" />
+      </g>
+      <path d="M392 92a22 22 0 1 1-24-28 18 18 0 0 0 24 28z" fill="#ffe6a8" opacity="0.92" />
+      <!-- Madurai Gopuram Silhouette in Moonlit Distance -->
+      <g fill="#191b33" opacity="0.9">
+        <path d="M188 616 L202 520 L212 520 L216 492 L226 492 L230 470 L250 470 L254 492 L264 492 L268 520 L278 520 L292 616 Z" />
+        <line x1="240" y1="456" x2="240" y2="472" stroke="#ffdca8" stroke-width="2" />
+        <circle cx="240" cy="454" r="3" fill="#ffdca8" />
+      </g>
+      <!-- Silhouetted Coconut Palms -->
+      <g fill="#0e1726" opacity="0.9">
+        <path d="M36 615 Q52 520 62 452 L70 454 Q60 524 48 615 Z" />
+        <path d="M65 452 Q26 436 8 458 Q36 452 65 455 Z" />
+        <path d="M65 452 Q36 414 24 424 Q46 434 65 455 Z" />
+        <path d="M67 453 Q96 420 116 442 Q90 442 67 456 Z" />
+        <path d="M67 455 Q102 454 114 476 Q88 466 67 457 Z" />
+        <path d="M432 615 Q422 530 412 470 L404 472 Q414 532 422 615 Z" />
+        <path d="M408 470 Q442 452 464 472 Q436 468 408 473 Z" />
+        <path d="M408 470 Q374 452 356 472 Q382 468 408 473 Z" />
+      </g>
+      <!-- Temple Courtyard Balustrade & Glowing Heritage Lanterns -->
+      <rect x="0" y="616" width="480" height="36" fill="#212438" />
+      <rect x="0" y="612" width="480" height="6" fill="#3a3d56" />
+      <g stroke="#2a3048" stroke-width="4">
+        <line x1="88" y1="612" x2="88" y2="508" /><line x1="392" y1="612" x2="392" y2="508" />
+      </g>
+      <circle cx="88" cy="502" r="20" fill="#ffd993" opacity="0.25" />
+      <circle cx="88" cy="502" r="6" fill="#ffe8b0" />
+      <circle cx="392" cy="502" r="20" fill="#ffd993" opacity="0.25" />
+      <circle cx="392" cy="502" r="6" fill="#ffe8b0" />
+      <!-- Courtyard Road -->
+      <rect x="0" y="652" width="480" height="208" fill="#1b1e2b" />
+      <rect x="0" y="652" width="480" height="10" fill="#2d3142" />
+    </svg>`;
+  }
+
+  return `
+  <svg class="backdrop-svg" viewBox="0 0 480 860" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fdf0e0" />
+        <stop offset="38%" stop-color="#f6cbb0" />
+        <stop offset="72%" stop-color="#e39a8e" />
+        <stop offset="100%" stop-color="#c96f74" />
+      </linearGradient>
+    </defs>
+    <rect width="480" height="860" fill="url(#sky-${id})" />
+    <!-- Warm Golden Twilight Glow -->
+    <circle cx="240" cy="490" r="88" fill="#fff2cf" opacity="0.36" />
+    <circle cx="240" cy="494" r="52" fill="#ffe5aa" opacity="0.72" />
+    <!-- Soft Blush Dusk Clouds -->
+    <path d="M52 215 Q82 198 112 206 Q135 192 162 208 Q182 212 175 224 L50 224 Z" fill="#fff7ec" opacity="0.55" />
+    <path d="M312 182 Q342 164 374 174 Q398 164 422 182 L308 188 Z" fill="#fff7ec" opacity="0.5" />
+    <!-- Madurai Heritage Temple Gopuram Skyline -->
+    <g fill="#9d535c" opacity="0.46">
+      <path d="M188 616 L204 516 L213 516 L218 488 L227 488 L231 466 L249 466 L253 488 L262 488 L267 516 L276 516 L292 616 Z" />
+      <rect x="208" y="540" width="64" height="76" />
+      <line x1="240" y1="452" x2="240" y2="466" stroke="#9d535c" stroke-width="2" />
+    </g>
+    <!-- Emerald Lake Reflection Strip -->
+    <rect x="0" y="564" width="480" height="52" fill="#27796c" opacity="0.72" />
+    <ellipse cx="240" cy="582" rx="64" ry="4" fill="#ffe9bd" opacity="0.48" />
+    <ellipse cx="240" cy="596" rx="40" ry="2.8" fill="#ffe9bd" opacity="0.34" />
+    <!-- Temple Courtyard Palm & Bougainvillea Framing -->
+    <g fill="#23483e" opacity="0.88">
+      <path d="M26 620 Q42 522 56 446 L65 448 Q52 526 38 620 Z" />
+      <path d="M58 446 Q18 426 0 448 Q28 444 58 449 Z" />
+      <path d="M58 446 Q30 404 12 414 Q36 426 58 449 Z" />
+      <path d="M62 447 Q94 410 116 432 Q88 434 62 450 Z" />
+      <path d="M62 449 Q98 448 112 470 Q84 460 62 451 Z" />
+      <path d="M446 620 Q432 528 418 462 L410 464 Q422 530 434 620 Z" />
+      <path d="M414 462 Q450 442 474 464 Q444 460 414 465 Z" />
+      <path d="M414 462 Q380 442 358 464 Q388 460 414 465 Z" />
+    </g>
+    <!-- Crimson Bougainvillea & Gold Marigold Corner Blossoms -->
+    <g opacity="0.92">
+      <circle cx="24" cy="436" r="14" fill="#b83b4e" />
+      <circle cx="42" cy="422" r="11" fill="#e09f3e" />
+      <circle cx="456" cy="452" r="13" fill="#b83b4e" />
+      <circle cx="436" cy="442" r="10" fill="#e09f3e" />
+    </g>
+    <!-- Heritage Courtyard Balustrade + Brass Lamps + Hanging Jasmine Garlands -->
+    <rect x="0" y="616" width="480" height="38" fill="#ecd6b4" />
+    <rect x="0" y="612" width="480" height="6" fill="#fff6e6" />
+    <path d="M72 520 Q156 544 240 520 Q324 544 408 520" stroke="#fffef8" stroke-width="3.5" stroke-dasharray="2 7" opacity="0.82" />
+    <g fill="#ccb089">
+      <rect x="44" y="622" width="10" height="26" rx="2" /><rect x="92" y="622" width="10" height="26" rx="2" />
+      <rect x="140" y="622" width="10" height="26" rx="2" /><rect x="330" y="622" width="10" height="26" rx="2" />
+      <rect x="378" y="622" width="10" height="26" rx="2" /><rect x="426" y="622" width="10" height="26" rx="2" />
+    </g>
+    <g stroke="#29483e" stroke-width="4">
+      <line x1="72" y1="612" x2="72" y2="508" /><line x1="408" y1="612" x2="408" y2="508" />
+    </g>
+    <circle cx="72" cy="502" r="14" fill="#ffe7ad" opacity="0.5" />
+    <circle cx="72" cy="502" r="5" fill="#fffaf0" />
+    <circle cx="408" cy="502" r="14" fill="#ffe7ad" opacity="0.5" />
+    <circle cx="408" cy="502" r="5" fill="#fffaf0" />
+    <!-- Stone Courtyard Path -->
+    <rect x="0" y="654" width="480" height="206" fill="#685b58" />
+    <rect x="0" y="654" width="480" height="12" fill="#877872" />
+    <line x1="0" y1="735" x2="480" y2="735" stroke="#b9a99d" stroke-width="2" stroke-dasharray="18 14" opacity="0.45" />
+  </svg>`;
+}
+
+export function autoRickshawSVG(idSuffix = 'hero') {
+  // Cream-Ivory & Royal Crimson Marigold-Decorated Vintage Wedding Car (distinct from Chennai auto)
+  return `
+  <svg class="auto-svg" viewBox="0 0 340 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="170" cy="172" rx="138" ry="11" fill="#1b1410" opacity="0.28" />
+    <!-- Vintage Cream Sedan Roof & Pillars -->
+    <path d="M76 86 C88 46 118 32 162 32 C208 32 234 46 246 86 Z" fill="#fff9ee" stroke="#26201c" stroke-width="3" />
+    <!-- Windows -->
+    <path d="M92 84 C102 52 126 42 158 42 L158 84 Z" fill="#cbe5e3" stroke="#26201c" stroke-width="2.5" />
+    <path d="M168 42 C198 42 222 52 234 84 L168 84 Z" fill="#cbe5e3" stroke="#26201c" stroke-width="2.5" />
+    <path d="M174 48 L194 48 L184 78 L172 78 Z" fill="#ffffff" opacity="0.45" />
+    <!-- Main Royal Crimson & Cream Body -->
+    <path d="M28 124 C28 96 48 84 82 84 L262 84 C296 84 316 102 316 128 L316 144 L24 144 Z" fill="#b83b4e" stroke="#26201c" stroke-width="3" />
+    <path d="M40 96 L284 96 C296 96 306 108 308 118 L34 118 Z" fill="#fff7e8" opacity="0.92" />
+    <!-- Wedding Marigold & Jasmine Garland Draped Over Hood -->
+    <path d="M236 86 Q272 108 304 98" stroke="#245c44" stroke-width="2.5" fill="none" />
+    <circle cx="246" cy="92" r="5" fill="#e09f3e" /><circle cx="262" cy="99" r="5.5" fill="#fffef8" />
+    <circle cx="278" cy="102" r="5.5" fill="#e09f3e" /><circle cx="294" cy="100" r="5" fill="#b83b4e" />
+    <!-- Just Married Wedding Heart Emblem & Plate -->
+    <rect x="132" y="100" width="52" height="17" rx="4" fill="#fffdf8" stroke="#b83b4e" stroke-width="2" />
+    <text x="158" y="112" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5" fill="#1e332e">D &#9829; V</text>
+    <!-- Chrome Fender Bumper -->
+    <rect x="20" y="132" width="300" height="11" rx="5.5" fill="#e8e2d8" stroke="#26201c" stroke-width="2.2" />
+    <!-- Warm Headlight -->
+    <circle cx="308" cy="115" r="10" fill="#fff4c4" stroke="#26201c" stroke-width="2.6" />
+    <circle cx="308" cy="115" r="5" fill="#ffffff" />
+    <!-- Spoked Whitewall Vintage Wheels -->
+    <g id="wheel-back-${idSuffix}">
+      <circle cx="86" cy="146" r="24" fill="#23201e" />
+      <circle cx="86" cy="146" r="16" fill="#f7eedf" stroke="#23201e" stroke-width="2" />
+      <circle cx="86" cy="146" r="7" fill="#d99b38" stroke="#23201e" stroke-width="1.5" />
+    </g>
+    <g id="wheel-front-${idSuffix}">
+      <circle cx="256" cy="146" r="24" fill="#23201e" />
+      <circle cx="256" cy="146" r="16" fill="#f7eedf" stroke="#23201e" stroke-width="2" />
+      <circle cx="256" cy="146" r="7" fill="#d99b38" stroke="#23201e" stroke-width="1.5" />
+    </g>
+    <!-- Exhaust -->
+    <rect x="12" y="138" width="16" height="6" rx="2" fill="#6b6b6b" stroke="#26201c" stroke-width="1.5" />
+  </svg>`;
+}
+
+function moodFaceSVGs(isBride = false, isGroom = false) {
+  // Tailored after Dinesh & Vaishnavi's actual photo & illustrated portrait:
+  // Vaishnavi: oval face, dark curved brows, round dark bindi, tiny gold left-nostril stud, warm lips
+  // Dinesh: warm skin, translucent-grey rounded-square eyeglasses, neat dark connected beard + moustache
+  const glasses = isGroom
+    ? `<g>
+         <rect x="24" y="38" width="21" height="15" rx="4.5" fill="rgba(255,255,255,0.22)" stroke="#8c837c" stroke-width="2.6" />
+         <rect x="55" y="38" width="21" height="15" rx="4.5" fill="rgba(255,255,255,0.22)" stroke="#8c837c" stroke-width="2.6" />
+         <line x1="45" y1="44" x2="55" y2="44" stroke="#8c837c" stroke-width="2.5" />
+         <line x1="28" y1="42" x2="34" y2="42" stroke="#ffffff" stroke-width="1.4" opacity="0.65" stroke-linecap="round" />
+         <line x1="59" y1="42" x2="65" y2="42" stroke="#ffffff" stroke-width="1.4" opacity="0.65" stroke-linecap="round" />
+       </g>`
+    : '';
+  const beard = isGroom
+    ? `<path d="M22 54 Q23 78 50 84 Q77 78 78 54 C76 62 70 67 63 67 C58 67 54 63 50 63 C46 63 42 67 37 67 C30 67 24 62 22 54 Z" fill="#221916" opacity="0.92" />
+       <path d="M36 61 Q50 56 64 61 Q58 63 50 62 Q42 63 36 61 Z" fill="#1e1513" />`
+    : '';
+  const brideDetails = isBride
+    ? `<circle cx="50" cy="31" r="2.7" fill="#5e1722" />
+       <circle cx="43.5" cy="54" r="1.25" fill="#f7df8e" stroke="#b37c24" stroke-width="0.4" />
+       <path d="M47 52 Q50 55 53 52" stroke="#b57858" stroke-width="1.5" stroke-linecap="round" fill="none" />`
+    : `<path d="M47 53 Q50 56 53 53" stroke="#a66845" stroke-width="1.5" stroke-linecap="round" fill="none" />`;
+
+  // Mood 0: Natural Warm Smile matching real photo
+  const m0 = `
+  <svg data-m="0" class="on" viewBox="0 0 100 100" aria-hidden="true">
+    ${beard}${brideDetails}
+    <path d="M27 36 Q35 31 44 35" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+    <path d="M56 35 Q65 31 73 36" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+    <ellipse cx="35.5" cy="45" rx="4.2" ry="3.4" fill="#ffffff" />
+    <ellipse cx="64.5" cy="45" rx="4.2" ry="3.4" fill="#ffffff" />
+    <circle cx="35.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="36.6" cy="43.8" r="1.1" fill="#ffffff" />
+    <circle cx="64.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="65.6" cy="43.8" r="1.1" fill="#ffffff" />
+    <ellipse cx="26" cy="55" rx="5" ry="2.6" fill="#d97b74" opacity="0.34" />
+    <ellipse cx="74" cy="55" rx="5" ry="2.6" fill="#d97b74" opacity="0.34" />
+    ${glasses}
+    <path d="M40 65 Q50 71 60 65" stroke="${isGroom ? '#e6c0b0' : '#8f303e'}" stroke-width="2.6" stroke-linecap="round" fill="none" />
+  </svg>`;
+
+  // Mood 1: Groom cheeky beaming grin, Bride playfully rolling eyebrows
+  const m1 = isBride
+    ? `<svg data-m="1" viewBox="0 0 100 100" aria-hidden="true">
+        ${brideDetails}
+        <path d="M27 33 Q35 35 44 37" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <path d="M73 33 Q65 35 56 37" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <ellipse cx="35.5" cy="45" rx="4.2" ry="3.3" fill="#ffffff" />
+        <ellipse cx="64.5" cy="45" rx="4.2" ry="3.3" fill="#ffffff" />
+        <circle cx="36.5" cy="45" r="2.8" fill="#1b1411" />
+        <circle cx="65.5" cy="45" r="2.8" fill="#1b1411" />
+        <ellipse cx="26" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.4" />
+        <ellipse cx="74" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.4" />
+        <path d="M42 66 Q50 63 58 66" stroke="#8f303e" stroke-width="2.6" stroke-linecap="round" fill="none" />
+      </svg>`
+    : `<svg data-m="1" viewBox="0 0 100 100" aria-hidden="true">
+        ${beard}${brideDetails}
+        <path d="M27 33 Q35 28 44 33" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <path d="M56 33 Q65 28 73 33" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <ellipse cx="35.5" cy="45" rx="4.2" ry="3.5" fill="#ffffff" />
+        <ellipse cx="64.5" cy="45" rx="4.2" ry="3.5" fill="#ffffff" />
+        <circle cx="35.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="36.6" cy="43.8" r="1.1" fill="#ffffff" />
+        <circle cx="64.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="65.6" cy="43.8" r="1.1" fill="#ffffff" />
+        ${glasses}
+        <path d="M39 64 Q50 74 61 64 Z" fill="#ffffff" stroke="#8c5446" stroke-width="1.6" />
+      </svg>`;
+
+  // Mood 2: Bride happy wink, Groom thrilled blush
+  const m2 = isBride
+    ? `<svg data-m="2" viewBox="0 0 100 100" aria-hidden="true">
+        ${brideDetails}
+        <path d="M27 34 Q35 29 44 34" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <path d="M56 34 Q65 30 73 34" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <path d="M30 46 Q35.5 40 41 46" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <ellipse cx="64.5" cy="45" rx="4.2" ry="3.4" fill="#ffffff" />
+        <circle cx="64.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="65.6" cy="43.8" r="1.1" fill="#ffffff" />
+        <ellipse cx="26" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.42" />
+        <ellipse cx="74" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.42" />
+        <path d="M39 64 Q50 72 61 64" stroke="#8f303e" stroke-width="2.6" stroke-linecap="round" fill="none" />
+      </svg>`
+    : `<svg data-m="2" viewBox="0 0 100 100" aria-hidden="true">
+        ${beard}${brideDetails}
+        <path d="M27 36 Q35 32 44 35" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <path d="M56 35 Q65 32 73 36" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <circle cx="35.5" cy="45" r="3" fill="#1b1411" />
+        <circle cx="64.5" cy="45" r="3" fill="#1b1411" />
+        ${glasses}
+        <path d="M41 65 Q50 71 59 65" stroke="#f0d5c8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+      </svg>`;
+
+  // Mood 3: Pure Joy / Happy squinting smile!
+  const m3 = `
+  <svg data-m="3" viewBox="0 0 100 100" aria-hidden="true">
+    ${beard}${brideDetails}
+    <path d="M27 34 Q35 29 44 34" stroke="#1e1613" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    <path d="M56 34 Q65 29 73 34" stroke="#1e1613" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    <path d="M30 46 Q35.5 39 41 46" stroke="#1e1613" stroke-width="2.8" stroke-linecap="round" fill="none" />
+    <path d="M59 46 Q64.5 39 70 46" stroke="#1e1613" stroke-width="2.8" stroke-linecap="round" fill="none" />
+    <ellipse cx="25" cy="55" rx="6" ry="3.2" fill="#e2553a" opacity="0.46" />
+    <ellipse cx="75" cy="55" rx="6" ry="3.2" fill="#e2553a" opacity="0.46" />
+    ${glasses}
+    <path d="M39 63 Q50 74 61 63 Z" fill="#ffffff" stroke="#8f303e" stroke-width="1.8" />
+  </svg>`;
+
+  return m0 + m1 + m2 + m3;
+}
+
+export function promenadeCoupleSVG({ isFinale = false } = {}) {
+  // Custom hand-painted storybook character cutouts matching Vaishnavi & Dinesh
+  return `
+  <div class="who g" aria-hidden="true">
+    <img class="body" src="/images/couple-bride.png" alt="Vaishnavi" />
+    ${isFinale ? '' : '<i class="cue" id="cueG" aria-hidden="true"></i>'}
+  </div>
+
+  <div class="who b" aria-hidden="true">
+    <img class="body" src="/images/couple-groom.png" alt="Dinesh" />
+    ${isFinale ? '' : '<i class="cue" id="cueB" aria-hidden="true"></i>'}
+  </div>
+  ${isFinale ? '' : '<div class="hearts" aria-hidden="true"><i>&#9829;</i><i>&#9829;</i><i>&#9829;</i></div>'}
+  `;
+}
+

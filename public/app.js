@@ -1,14 +1,11 @@
 import {
-  templeArchSVG,
-  brassLampSVG,
   omVinayagarSVG,
-  mahalVenueSVG,
   kolamDividerSVG,
   eventIllustrationSVG,
-  toranamHeaderSVG,
-  floralCornerSVG,
-  reachingHandsSVG,
-} from '/svg-art.js?v=8';
+  promenadeSkySVG,
+  promenadeCoupleSVG,
+  autoRickshawSVG,
+} from '/svg-art.js?v=11';
 
 // ==========================================================================
 // STATE
@@ -26,13 +23,15 @@ const state = {
   isPlayingMusic: false,
   tooltipTimer: null,
   dateRevealed: false,
+  introRunning: false,
+  introRunId: 0,
 };
 
 const EMPTY_GALLERY_FRAMES = [
   {
     isPlaceholder: true,
     title: 'Engagement Moments',
-    subtitle: 'Awaiting Dinesh & Vaishnavi’s engagement photographs',
+    subtitle: 'Awaiting Dinesh & Vaishnavi\u2019s engagement photographs',
   },
   {
     isPlaceholder: true,
@@ -86,19 +85,21 @@ function hideFeedback(el) {
   el.textContent = '';
 }
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
 // ==========================================================================
-// FLOATING PETALS (Lightweight, subtle)
+// FLOATING PETALS & SPARKLES
 // ==========================================================================
 function flowerSVG(type) {
   if (type === 'heart') {
-    return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 C7 20 3 13 6 8 C8.5 4 13.5 5 16 9 C18.5 5 23.5 4 26 8 C29 13 25 20 16 27 Z" fill="#F29EB1" opacity="0.72"/></svg>`;
+    return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 C7 20 3 13 6 8 C8.5 4 13.5 5 16 9 C18.5 5 23.5 4 26 8 C29 13 25 20 16 27 Z" fill="#E2553A" opacity="0.6"/></svg>`;
   }
   const styles = {
     jasmine: { petal: '#FFFDFB', edge: '#EEDCE0', center: '#F2CA74', n: 5, rx: 5.2, ry: 9 },
-    marigold: { petal: '#F7D28B', edge: '#D49E48', center: '#9C7222', n: 10, rx: 3.6, ry: 9 },
-    rose: { petal: '#F3B4C0', edge: '#C9687B', center: '#B5445A', n: 7, rx: 5, ry: 9 },
+    marigold: { petal: '#F7D28B', edge: '#D49E48', center: '#E2553A', n: 8, rx: 4, ry: 8.5 },
+    coral: { petal: '#F39A5B', edge: '#E2553A', center: '#FFFDF8', n: 6, rx: 4.8, ry: 8.8 },
   };
-  const s = styles[type];
+  const s = styles[type] || styles.jasmine;
   let petals = '';
   for (let i = 0; i < s.n; i += 1) {
     petals += `<ellipse cx="20" cy="11" rx="${s.rx}" ry="${s.ry}" fill="${s.petal}" stroke="${s.edge}" stroke-width="0.8" transform="rotate(${(360 / s.n) * i} 20 20)"/>`;
@@ -108,146 +109,350 @@ function flowerSVG(type) {
 
 function initPetals() {
   const layer = document.getElementById('petal-layer');
-  if (!layer) return;
-
-
-  const types = ['heart', 'jasmine', 'heart', 'rose', 'heart', 'jasmine'];
-  const count = window.innerWidth < 640 ? 16 : 30;
-  layer.innerHTML = '';
-
-  for (let i = 0; i < count; i += 1) {
-    const el = document.createElement('span');
-    const size = 18 + Math.random() * 18;
-    const duration = 9 + Math.random() * 9;
-
-    el.className = 'petal';
-    el.innerHTML = flowerSVG(types[i % types.length]);
-    el.style.left = `${Math.random() * 100}%`;
-    el.style.width = `${size}px`;
-    el.style.height = `${size}px`;
-    el.style.animationDuration = `${duration}s`;
-    el.style.animationDelay = `${-Math.random() * duration}s`;
-    el.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
-
-    const svg = el.firstElementChild;
-    svg.style.animationDuration = `${2.5 + Math.random() * 3}s`;
-    svg.style.animationDelay = `${-Math.random() * 3}s`;
-
-    layer.appendChild(el);
-  }
-}
-
-// ==========================================================================
-// SVG ART INJECTION & REVEAL OBSERVER
-// ==========================================================================
-function injectStaticArt() {
-  const archSlot = document.getElementById('opening-arch-slot');
-  if (archSlot) archSlot.innerHTML = templeArchSVG();
-
-  const leftLamp = document.getElementById('lamp-left-slot');
-  if (leftLamp) leftLamp.innerHTML = brassLampSVG('left');
-
-  const rightLamp = document.getElementById('lamp-right-slot');
-  if (rightLamp) rightLamp.innerHTML = brassLampSVG('right');
-
-  const toranamSlot = document.getElementById('toranam-header-slot');
-  if (toranamSlot) toranamSlot.innerHTML = toranamHeaderSVG();
-
-  const handsSlot = document.getElementById('reaching-hands-slot');
-  if (handsSlot) handsSlot.innerHTML = reachingHandsSVG();
-
-  const fcLeft = document.getElementById('floral-corner-left');
-  if (fcLeft) fcLeft.innerHTML = floralCornerSVG();
-
-  const fcRight = document.getElementById('floral-corner-right');
-  if (fcRight) fcRight.innerHTML = floralCornerSVG();
-
-  const heroFcLeft = document.getElementById('hero-floral-left');
-  if (heroFcLeft) heroFcLeft.innerHTML = floralCornerSVG();
-
-  const heroFcRight = document.getElementById('hero-floral-right');
-  if (heroFcRight) heroFcRight.innerHTML = floralCornerSVG();
-
-  const omVinayagarSlot = document.getElementById('om-vinayagar-slot');
-  if (omVinayagarSlot) omVinayagarSlot.innerHTML = omVinayagarSVG();
-
-  const venueMahalSlot = document.getElementById('venue-mahal-slot');
-  if (venueMahalSlot) venueMahalSlot.innerHTML = mahalVenueSVG();
-
-  document.querySelectorAll('[data-kolam]').forEach((el) => {
-    el.innerHTML = kolamDividerSVG();
-  });
-}
-
-let revealObserver = null;
-let timelineObserver = null;
-function setupRevealObserver() {
-  if (revealObserver) revealObserver.disconnect();
-  if (timelineObserver) timelineObserver.disconnect();
-
-  const timeline = document.getElementById('events-timeline');
-  const timelineItems = timeline ? Array.from(timeline.querySelectorAll('.timeline-item.reveal')) : [];
-  const otherEls = Array.from(document.querySelectorAll('.reveal')).filter(
-    (el) => !el.classList.contains('timeline-item')
-  );
-
-  if (!('IntersectionObserver' in window)) {
-    otherEls.forEach((el) => el.classList.add('is-visible'));
-    timelineItems.forEach((el) => el.classList.add('is-visible'));
-    return;
+  if (layer) {
+    const types = ['jasmine', 'coral', 'marigold', 'heart'];
+    const count = window.innerWidth < 640 ? 12 : 20;
+    layer.innerHTML = '';
+    for (let i = 0; i < count; i += 1) {
+      const el = document.createElement('span');
+      const size = 16 + Math.random() * 14;
+      const duration = 10 + Math.random() * 8;
+      el.className = 'petal';
+      el.innerHTML = flowerSVG(types[i % types.length]);
+      el.style.left = `${Math.random() * 100}%`;
+      el.style.width = `${size}px`;
+      el.style.height = `${size}px`;
+      el.style.animationDuration = `${duration}s`;
+      el.style.animationDelay = `${-Math.random() * duration}s`;
+      el.style.setProperty('--drift', `${(Math.random() - 0.5) * 120}px`);
+      layer.appendChild(el);
+    }
   }
 
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.12 }
-  );
-  otherEls.forEach((el) => revealObserver.observe(el));
-
-  if (timeline && timelineItems.length) {
-    timelineObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            timelineItems.forEach((item, idx) => {
-              setTimeout(() => item.classList.add('is-visible'), idx * 190);
-            });
-            timelineObserver.disconnect();
-          }
-        }
-      },
-      { threshold: 0.1 }
-    );
-    timelineObserver.observe(timeline);
+  const heroPetals = document.getElementById('hero-petals');
+  if (heroPetals) {
+    heroPetals.innerHTML = '';
+    for (let i = 0; i < 14; i += 1) {
+      const p = document.createElement('i');
+      p.style.left = `${(i / 14) * 100 + Math.random() * 6}%`;
+      p.style.animationDuration = `${6 + Math.random() * 5}s`;
+      p.style.animationDelay = `${-Math.random() * 7}s`;
+      heroPetals.appendChild(p);
+    }
   }
 }
 
 function burstSparkles(x, y) {
   const layer = document.getElementById('fx-layer');
   if (!layer) return;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const colors = ['#F4B8C4', '#B5445A', '#E7C66E', '#FFFDFB', '#8AA882'];
-  for (let i = 0; i < 26; i += 1) {
+  const colors = ['#E2553A', '#F39A5B', '#1B8A8C', '#FFFDF8', '#E7C66E'];
+  for (let i = 0; i < 24; i += 1) {
     const s = document.createElement('div');
     s.className = 'spark';
     const angle = Math.random() * Math.PI * 2;
-    const dist = 55 + Math.random() * 135;
+    const dist = 50 + Math.random() * 120;
     s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
     s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
     s.style.left = `${x}px`;
     s.style.top = `${y}px`;
     s.style.background = colors[i % colors.length];
     layer.appendChild(s);
-    setTimeout(() => s.remove(), 980);
+    setTimeout(() => s.remove(), 960);
   }
+}
+
+// ==========================================================================
+// STATIC ART INJECTION
+// ==========================================================================
+function injectStaticArt() {
+  const setHtml = (id, html) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  };
+
+  setHtml('hero-sky-slot', promenadeSkySVG(false));
+  setHtml('finale-sky-slot', promenadeSkySVG(true));
+  setHtml('hero-couple-art', promenadeCoupleSVG({ isFinale: false }));
+  setHtml('finale-couple-art', promenadeCoupleSVG({ isFinale: true }));
+  setHtml('hero-auto-slot', autoRickshawSVG('hero'));
+  setHtml('finale-auto-slot', autoRickshawSVG('finale'));
+  setHtml('mini', autoRickshawSVG('mini'));
+  setHtml('om-vinayagar-slot', omVinayagarSVG());
+
+  document.querySelectorAll('[data-kolam]').forEach((el) => {
+    el.innerHTML = kolamDividerSVG();
+  });
+}
+
+// ==========================================================================
+// PROMENADE PLACARDS INTRO CHOREOGRAPHY
+// ==========================================================================
+let audioCtx = null;
+function playAutoHonk() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = audioCtx || new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const beep = (delay, f1, f2, dur) => {
+      const o1 = audioCtx.createOscillator();
+      const o2 = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o1.type = 'sawtooth';
+      o2.type = 'triangle';
+      o1.frequency.value = f1;
+      o2.frequency.value = f2;
+      const t = audioCtx.currentTime + delay;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.11, t + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o1.connect(g);
+      o2.connect(g);
+      g.connect(audioCtx.destination);
+      o1.start(t);
+      o2.start(t);
+      o1.stop(t + dur + 0.02);
+      o2.stop(t + dur + 0.02);
+    };
+    beep(0, 392, 523, 0.14);
+    beep(0.18, 415, 554, 0.22);
+  } catch {
+    // WebAudio blocked or unsupported
+  }
+}
+
+function initPromenadeIntro() {
+  const hero = document.getElementById('hero');
+  const couple = document.getElementById('couple');
+  const signL = document.getElementById('signL');
+  const signR = document.getElementById('signR');
+  const txtL = document.getElementById('txtL');
+  const txtR = document.getElementById('txtR');
+  const typedEl = document.getElementById('typed');
+  const scrollHint = document.getElementById('scrollHint');
+  const replayBtn = document.getElementById('replay');
+  const tapHint = document.getElementById('tapHint');
+
+  if (!hero || !couple || !signL || !signR) return;
+
+  const setMood = (n) => {
+    couple.dataset.mood = String(n);
+    couple.querySelectorAll('.mood').forEach((box) => {
+      const prev = box.querySelector('svg.on');
+      const next = box.querySelector(`svg[data-m="${n}"]`);
+      if (prev && prev !== next) {
+        prev.classList.remove('on');
+        prev.classList.add('was');
+      }
+      if (next) next.classList.add('on');
+      setTimeout(() => box.querySelectorAll('svg.was').forEach((s) => s.classList.remove('was')), 420);
+    });
+  };
+
+  const setCue = (id, text, huff = false) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('on', 'huff');
+    if (!text) return;
+    el.textContent = text;
+    if (huff) el.classList.add('huff');
+    void el.offsetWidth;
+    el.classList.add('on');
+  };
+
+  const setSignText = (btn, bEl, text, cls = '') => {
+    if (!btn || !bEl) return;
+    btn.classList.remove('flip');
+    void btn.offsetWidth;
+    btn.classList.add('flip');
+    setTimeout(() => {
+      bEl.textContent = text;
+      bEl.className = cls;
+    }, 240);
+  };
+
+  const flipPair = (leftTxt, leftCls, rightTxt, rightCls) => {
+    setSignText(signL, txtL, leftTxt, leftCls);
+    setSignText(signR, txtR, rightTxt, rightCls);
+  };
+
+  const setHeroState = (...classes) => {
+    hero.className = ['street', ...classes].join(' ');
+  };
+
+  const startMusicOnGesture = () => {
+    const audio = document.getElementById('bg-audio');
+    if (audio && audio.paused) {
+      audio.play().catch(() => {});
+    }
+  };
+
+  async function runIntro() {
+    if (state.introRunning) return;
+    state.introRunning = true;
+    const runId = ++state.introRunId;
+    const alive = () => runId === state.introRunId;
+
+    startMusicOnGesture();
+    if (scrollHint) scrollHint.hidden = true;
+    if (replayBtn) replayBtn.hidden = true;
+    if (typedEl) typedEl.textContent = '';
+
+    setHeroState('s-play');
+    setMood(1);
+    flipPair('SHE SAID', 'sm accent', 'YES!', '');
+    setCue('cueG', 'hehe!');
+    setCue('cueB', 'finally!', true);
+    await wait(1450);
+    if (!alive()) return;
+
+    setMood(2);
+    flipPair('NO', '', 'RETURNS!', 'accent');
+    setCue('cueG', 'mine now!');
+    setCue('cueB', 'deal!');
+    await wait(1450);
+    if (!alive()) return;
+
+    setMood(3);
+    setCue('cueG', '');
+    setCue('cueB', '');
+    flipPair('SAVE THE', 'sm', 'DATE!', 'accent');
+    await wait(1400);
+    if (!alive()) return;
+
+    flipPair('25 FEB', 'sm accent', '2027', '');
+    await wait(1200);
+    if (!alive()) return;
+
+    // Vintage wedding car pulls up & honks
+    setHeroState('s-arrive');
+    await wait(1250);
+    if (!alive()) return;
+
+    setHeroState('s-arrive', 's-honk');
+    playAutoHonk();
+    await wait(700);
+    if (!alive()) return;
+
+    // Couple hops inside car
+    setHeroState('s-arrive', 's-hop');
+    await wait(760);
+    if (!alive()) return;
+
+    setHeroState('s-arrive', 's-gone');
+    await wait(180);
+    if (!alive()) return;
+
+    // Wedding car zooms out leaving puffs
+    setHeroState('s-leave', 's-gone');
+    await wait(620);
+    if (!alive()) return;
+
+    // Reveal Save the Date + Names + typed line
+    setHeroState('s-leave', 's-gone', 's-text');
+    const lineText = 'are tying the knot';
+    for (let i = 0; i <= lineText.length; i += 1) {
+      if (!alive()) return;
+      if (typedEl) typedEl.textContent = lineText.slice(0, i);
+      await wait(55);
+    }
+
+    await wait(350);
+    if (!alive()) return;
+
+    if (scrollHint) scrollHint.hidden = false;
+    if (replayBtn) replayBtn.hidden = false;
+    state.introRunning = false;
+  }
+
+  function resetIntro() {
+    state.introRunId += 1;
+    state.introRunning = false;
+    setHeroState('s-idle');
+    setMood(0);
+    setCue('cueG', '');
+    setCue('cueB', '');
+    if (txtL) {
+      txtL.textContent = 'SHHH...';
+      txtL.className = '';
+    }
+    if (txtR) {
+      txtR.textContent = 'TAP US!';
+      txtR.className = '';
+    }
+    if (typedEl) typedEl.textContent = '';
+    if (scrollHint) scrollHint.hidden = true;
+    if (replayBtn) replayBtn.hidden = true;
+  }
+
+  const handleStartTap = () => {
+    if (hero.classList.contains('s-idle') && !state.introRunning) {
+      runIntro();
+    }
+  };
+
+  signL.addEventListener('click', handleStartTap);
+  signR.addEventListener('click', handleStartTap);
+  tapHint?.addEventListener('click', handleStartTap);
+
+  scrollHint?.addEventListener('click', () => {
+    document.getElementById('invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  replayBtn?.addEventListener('click', () => {
+    resetIntro();
+    setTimeout(runIntro, 180);
+  });
+}
+
+// ==========================================================================
+// REVEAL OBSERVER & SCROLL-DRIVEN AUTO ROUTE (--rp)
+// ==========================================================================
+let revealObserver = null;
+function setupRevealObserver() {
+  if (revealObserver) revealObserver.disconnect();
+  const els = Array.from(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('in'));
+    return;
+  }
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.08 }
+  );
+  els.forEach((el) => revealObserver.observe(el));
+}
+
+function initRouteScrollProgress() {
+  const road = document.getElementById('road');
+  if (!road) return;
+
+  const updateRoute = () => {
+    const r = road.getBoundingClientRect();
+    const viewH = window.innerHeight || 800;
+    const p = Math.min(1, Math.max(0, (viewH * 0.58 - r.top) / Math.max(r.height, 1)));
+    road.style.setProperty('--rp', p.toFixed(4));
+
+    const stops = road.querySelectorAll('.stop');
+    const mid = viewH * 0.56;
+    stops.forEach((li) => {
+      const b = li.getBoundingClientRect();
+      li.classList.toggle('here', b.top <= mid && b.bottom >= viewH * 0.16);
+    });
+  };
+
+  window.addEventListener('scroll', updateRoute, { passive: true });
+  window.addEventListener('resize', updateRoute);
+  updateRoute();
 }
 
 // ==========================================================================
@@ -300,15 +505,15 @@ function initScratchDate() {
       }
     }
 
-    ctx.fillStyle = '#7A283A';
-    ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#1D3A39';
+    ctx.font = '700 13px "Fredoka", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('✨ SCRATCH HERE TO REVEAL THE DATE ✨', w / 2, h / 2 - 10);
+    ctx.fillText('SCRATCH HERE TO REVEAL THE DATE', w / 2, h / 2 - 9);
 
-    ctx.fillStyle = '#B5445A';
-    ctx.font = 'italic 14px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Swipe or drag across the gold foil', w / 2, h / 2 + 14);
+    ctx.fillStyle = '#B3361F';
+    ctx.font = '700 17px "Caveat", cursive';
+    ctx.fillText('Swipe across the gold foil', w / 2, h / 2 + 12);
   }
 
   function revealAll() {
@@ -379,7 +584,7 @@ function initScratchDate() {
 }
 
 // ==========================================================================
-// CONFIG HYDRATION & RENDERING
+// CONFIG HYDRATION & ROUTE RENDERING
 // ==========================================================================
 async function loadConfig() {
   const res = await fetch('/wedding-config.json', { cache: 'no-store' });
@@ -400,8 +605,10 @@ function renderConfig() {
   setText('opening-blessing', cfg.openingBlessing);
   const titleEl = document.getElementById('opening-couple-title');
   if (titleEl && cfg.groomName && cfg.brideName) {
-    titleEl.innerHTML = `<span>${escapeHtml(cfg.groomName)}</span><em class="script-amp">&amp;</em><span>${escapeHtml(cfg.brideName)}</span>`;
+    titleEl.innerHTML = `${escapeHtml(cfg.groomName)} <em>&amp;</em> ${escapeHtml(cfg.brideName)}`;
   }
+  setText('groom-display-name', cfg.groomName);
+  setText('bride-display-name', cfg.brideName);
   setText('invitation-lead', cfg.invitationMessage);
   setText('groom-parents', cfg.groomParents);
   setText('bride-parents', cfg.brideParents);
@@ -431,28 +638,26 @@ function renderEvents(events) {
     .map((ev, index) => {
       const isFeatured = Boolean(ev.featured || ev.id === 'muhurtham');
       return `
-      <article class="timeline-item ${isFeatured ? 'featured' : ''} reveal">
-        <span class="timeline-node" aria-hidden="true"></span>
-        <div class="event-card cute-white-card">
-          <div class="event-card-inner cute-event-inner">
-            <div class="event-illustration">${eventIllustrationSVG(ev.id)}</div>
-            <div class="event-content">
-              <span class="event-badge">${isFeatured ? 'Main Wedding Ceremony · Subha Muhurtham' : `Event ${index + 1}`}</span>
-              <h3 class="event-title">${escapeHtml(ev.name)}</h3>
-              <p class="event-subtitle">${escapeHtml(ev.subtitle)}</p>
-              <div class="event-datetime">
-                <span>📅 ${escapeHtml(ev.date)}</span>
-                <span>🕒 ${escapeHtml(ev.time)} IST</span>
-              </div>
-              <p class="event-desc">${escapeHtml(ev.description)}</p>
-            </div>
+      <li class="stop ${isFeatured ? 'featured-stop' : ''} reveal" data-event="${escapeHtml(ev.id)}">
+        <span class="stop-no" aria-hidden="true">${index + 1}</span>
+        <div class="stop-head">
+          <div class="ib-ev">${eventIllustrationSVG(ev.id)}</div>
+          <div>
+            <span class="stop-kick">${isFeatured ? 'Main Wedding Ceremony \u00b7 Subha Muhurtham' : `Stop ${index + 1}`}</span>
+            <h3>${escapeHtml(ev.name)}</h3>
           </div>
         </div>
-      </article>`;
+        <div class="stop-row">
+          <span class="stop-pill">&#128197; ${escapeHtml(ev.date)}</span>
+          <span class="stop-pill">&#128338; ${escapeHtml(ev.time)} IST</span>
+        </div>
+        <p class="stop-desc">${escapeHtml(ev.description)}</p>
+      </li>`;
     })
     .join('');
 
   setupRevealObserver();
+  initRouteScrollProgress();
 }
 
 // ==========================================================================
@@ -493,12 +698,7 @@ function startCountdown(targetISO) {
     if (dEl) dEl.textContent = String(days);
     if (hEl) hEl.textContent = pad(hours);
     if (mEl) mEl.textContent = pad(minutes);
-    if (sEl) {
-      sEl.textContent = pad(seconds);
-      sEl.classList.remove('tick');
-      void sEl.offsetWidth;
-      sEl.classList.add('tick');
-    }
+    if (sEl) sEl.textContent = pad(seconds);
   };
 
   update();
@@ -525,15 +725,12 @@ function syncMusicSource(music) {
 function updateMusicUI(playing) {
   state.isPlayingMusic = playing;
   const btn = document.getElementById('music-toggle-btn');
-  const iconPlay = document.getElementById('music-icon-play');
-  const iconPause = document.getElementById('music-icon-pause');
   const label = document.getElementById('music-btn-label');
 
   btn?.classList.toggle('playing', playing);
+  btn?.classList.toggle('on', playing);
   btn?.setAttribute('aria-pressed', String(playing));
   btn?.setAttribute('aria-label', playing ? 'Pause traditional wedding music' : 'Play traditional wedding music');
-  iconPlay?.classList.toggle('hidden', playing);
-  iconPause?.classList.toggle('hidden', !playing);
   if (label) label.textContent = playing ? 'Playing' : 'Music';
 }
 
@@ -563,7 +760,7 @@ function initMusicControls() {
   });
 
   btn.addEventListener('click', async () => {
-    const title = state.config?.music?.title || 'Mangala Vadyam · Bansuri & Santoor Melody';
+    const title = state.config?.music?.title || 'Mangala Vadyam \u00b7 Bansuri & Santoor Melody';
     if (audio.paused) {
       try {
         await audio.play();
@@ -580,7 +777,7 @@ function initMusicControls() {
 }
 
 // ==========================================================================
-// GALLERY: SINGLE MULTI-PHOTO AUTO-TRANSITIONING CAROUSEL + LIGHTBOX
+// GALLERY: PINNED STRING SHOWCASE + LIGHTBOX
 // ==========================================================================
 async function loadPhotos() {
   try {
@@ -599,14 +796,10 @@ function getGalleryItems() {
     return state.photos.map((p, idx) => ({
       isPlaceholder: false,
       url: p.url,
-      caption: p.caption || `Dinesh & Vaishnavi · Moment ${idx + 1}`,
+      caption: p.caption || `Dinesh & Vaishnavi \u00b7 Moment ${idx + 1}`,
     }));
   }
   return EMPTY_GALLERY_FRAMES;
-}
-
-function getVisibleCardsCount() {
-  return 1;
 }
 
 function renderGallery() {
@@ -615,9 +808,7 @@ function renderGallery() {
   if (!track || !dots) return;
 
   const items = getGalleryItems();
-  const visibleCount = getVisibleCardsCount();
-  const maxStart = Math.max(0, items.length - visibleCount);
-  if (state.spotlightIndex > maxStart) state.spotlightIndex = 0;
+  if (state.spotlightIndex >= items.length) state.spotlightIndex = 0;
 
   track.innerHTML = items
     .map((item, idx) => {
@@ -626,7 +817,7 @@ function renderGallery() {
         <button type="button" class="carousel-slide-card" data-slide-idx="${idx}" aria-label="${escapeHtml(item.title)}">
           <div class="empty-placeholder-stage">
             <div class="empty-frame-ring">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <circle cx="8.5" cy="10.5" r="1.5" />
                 <path d="M21 15l-5-5L5 19" />
@@ -639,18 +830,16 @@ function renderGallery() {
       }
       return `
       <button type="button" class="carousel-slide-card" data-slide-idx="${idx}" aria-label="Enlarge ${escapeHtml(item.caption)}">
-        <span class="slide-bg" style="background-image:url('${escapeHtml(item.url)}')" aria-hidden="true"></span>
         <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.caption)}" loading="lazy" />
         ${item.caption ? `<div class="spotlight-caption-bar">${escapeHtml(item.caption)}</div>` : ''}
       </button>`;
     })
     .join('');
 
-  const pageCount = maxStart + 1;
-  dots.innerHTML = Array.from({ length: pageCount })
+  dots.innerHTML = items
     .map(
       (_, idx) =>
-        `<button type="button" class="spotlight-dot ${idx === state.spotlightIndex ? 'active' : ''}" data-dot-idx="${idx}" aria-label="View gallery group ${idx + 1}"></button>`
+        `<button type="button" class="spotlight-dot ${idx === state.spotlightIndex ? 'active' : ''}" data-dot-idx="${idx}" aria-label="View gallery photo ${idx + 1}"></button>`
     )
     .join('');
 
@@ -687,11 +876,10 @@ function applyCarouselTransform() {
 
 function setSpotlightSlide(nextIdx) {
   const items = getGalleryItems();
-  const maxStart = Math.max(0, items.length - getVisibleCardsCount());
-  if (maxStart === 0) {
+  if (items.length <= 1) {
     state.spotlightIndex = 0;
   } else {
-    state.spotlightIndex = (nextIdx + (maxStart + 1)) % (maxStart + 1);
+    state.spotlightIndex = (nextIdx + items.length) % items.length;
   }
   applyCarouselTransform();
 }
@@ -723,9 +911,7 @@ function initSpotlightControls() {
     setSpotlightSlide(state.spotlightIndex + 1);
     restartSpotlightAutoplay();
   });
-  window.addEventListener('resize', () => {
-    renderGallery();
-  });
+  window.addEventListener('resize', applyCarouselTransform);
 }
 
 // Lightbox
@@ -748,7 +934,7 @@ function renderLightboxFrame() {
 
   if (item.isPlaceholder) {
     mediaEl.innerHTML = `
-      <div class="empty-placeholder-stage lightbox-placeholder-box">
+      <div class="empty-placeholder-stage" style="width: 300px; max-width: 80vw;">
         <h4>${escapeHtml(item.title)}</h4>
         <p>${escapeHtml(item.subtitle)}</p>
       </div>`;
@@ -782,7 +968,7 @@ function initLightbox() {
 }
 
 // ==========================================================================
-// RSVP FORM (/rsvp) & SEPARATE CONFIRMATION PAGE (/confirmed)
+// RSVP FORM (/rsvp) & CONFIRMATION (/confirmed)
 // ==========================================================================
 function initRsvpForm() {
   const form = document.getElementById('rsvp-form');
@@ -910,46 +1096,27 @@ function renderConfirmedPage(confirmation) {
       <div><strong>Guest Name:</strong> ${escapeHtml(info.guestName)}</div>
       <div><strong>Response:</strong> ${isAttending ? 'Yes, happily attending!' : 'Unable to attend'}</div>
       ${isAttending ? `<div><strong>Guests Attending:</strong> ${escapeHtml(info.guestCount)}</div>` : ''}
-      ${info.message ? `<div><strong>Your Message:</strong> “${escapeHtml(info.message)}”</div>` : ''}
+      ${info.message ? `<div><strong>Your Message:</strong> &ldquo;${escapeHtml(info.message)}&rdquo;</div>` : ''}
     `;
   }
 }
 
 // ==========================================================================
-// ROUTING & OPENING SCREEN TRANSITION
+// ROUTING
 // ==========================================================================
 function setActiveView(viewName) {
-  const opening = document.getElementById('opening-screen');
-  const curtainLeft = document.getElementById('curtain-left');
-  const curtainRight = document.getElementById('curtain-right');
-  const main = document.getElementById('main-invitation');
+  const app = document.getElementById('app');
   const rsvpPage = document.getElementById('rsvp-page');
   const confirmed = document.getElementById('confirmed-page');
   const admin = document.getElementById('admin-page');
 
-  opening?.classList.add('hidden');
-  curtainLeft?.classList.add('hidden');
-  curtainRight?.classList.add('hidden');
-  main?.classList.add('hidden');
+  app?.classList.add('hidden');
   rsvpPage?.classList.add('hidden');
   confirmed?.classList.add('hidden');
   admin?.classList.add('hidden');
-  document.body.classList.remove('curtain-locked');
 
-  if (viewName === 'opening') {
-    // Keep main invitation rendered underneath the closed curtains for zero-snap reveal
-    main?.classList.remove('hidden');
-    opening?.classList.remove('hidden', 'is-leaving');
-    curtainLeft?.classList.remove('hidden', 'open');
-    curtainRight?.classList.remove('hidden', 'open');
-    document.body.classList.add('curtain-locked');
-    setupRevealObserver();
-    requestAnimationFrame(() => {
-      initScratchDate();
-      applyCarouselTransform();
-    });
-  } else if (viewName === 'main') {
-    main?.classList.remove('hidden');
+  if (viewName === 'main') {
+    app?.classList.remove('hidden');
     setupRevealObserver();
     requestAnimationFrame(() => {
       initScratchDate();
@@ -964,9 +1131,7 @@ function setActiveView(viewName) {
     window.scrollTo({ top: 0, behavior: 'auto' });
     setTimeout(() => {
       burstSparkles(window.innerWidth * 0.5, window.innerHeight * 0.28);
-      burstSparkles(window.innerWidth * 0.25, window.innerHeight * 0.42);
-      burstSparkles(window.innerWidth * 0.75, window.innerHeight * 0.42);
-    }, 260);
+    }, 220);
   } else if (viewName === 'admin') {
     admin?.classList.remove('hidden');
     checkAdminSession();
@@ -990,68 +1155,11 @@ function syncRoute() {
   } else if (path === '/admin') {
     setActiveView('admin');
   } else {
-    const opened = sessionStorage.getItem('dv_opened') === '1';
-    setActiveView(opened ? 'main' : 'opening');
+    setActiveView('main');
   }
 }
 
 function initNavigation() {
-  const openBtn = document.getElementById('open-invitation-btn');
-  const sealBtn = document.getElementById('seal-medallion-btn');
-  const opening = document.getElementById('opening-screen');
-  const curtainLeft = document.getElementById('curtain-left');
-  const curtainRight = document.getElementById('curtain-right');
-
-  let openingTriggered = false;
-  function triggerCurtainOpen(sourceEl) {
-    if (openingTriggered) return;
-    openingTriggered = true;
-    sessionStorage.setItem('dv_opened', '1');
-
-    const anchor = (sourceEl || sealBtn || openBtn)?.getBoundingClientRect();
-    if (anchor) {
-      burstSparkles(anchor.left + anchor.width / 2, anchor.top + anchor.height / 2);
-    }
-    setTimeout(() => burstSparkles(window.innerWidth * 0.28, window.innerHeight * 0.36), 200);
-    setTimeout(() => burstSparkles(window.innerWidth * 0.72, window.innerHeight * 0.32), 400);
-
-    opening?.classList.add('is-leaving');
-    curtainLeft?.classList.add('open');
-    curtainRight?.classList.add('open');
-    document.body.classList.remove('curtain-locked');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-
-    setTimeout(() => {
-      opening?.classList.add('hidden');
-      curtainLeft?.classList.add('hidden');
-      curtainRight?.classList.add('hidden');
-    }, 850);
-  }
-
-  openBtn?.addEventListener('click', () => triggerCurtainOpen(openBtn));
-  sealBtn?.addEventListener('click', () => triggerCurtainOpen(sealBtn));
-
-  const navLinks = document.getElementById('nav-links');
-  const menuBtn = document.getElementById('mobile-menu-btn');
-
-  menuBtn?.addEventListener('click', () => {
-    const isOpen = navLinks?.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
-  });
-
-  document.querySelectorAll('[data-scroll-target]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = link.getAttribute('data-scroll-target');
-      const target = document.getElementById(targetId);
-      navLinks?.classList.remove('open');
-      menuBtn?.setAttribute('aria-expanded', 'false');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
   document.querySelectorAll('[data-route]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1060,26 +1168,15 @@ function initNavigation() {
     });
   });
 
-  document.getElementById('rsvp-back-btn')?.addEventListener('click', () => {
-    sessionStorage.setItem('dv_opened', '1');
-    navigateTo('/');
-  });
-
-  document.getElementById('back-to-invitation-btn')?.addEventListener('click', () => {
-    sessionStorage.setItem('dv_opened', '1');
-    navigateTo('/');
-  });
-
-  document.getElementById('admin-back-btn')?.addEventListener('click', () => {
-    sessionStorage.setItem('dv_opened', '1');
-    navigateTo('/');
-  });
+  document.getElementById('rsvp-back-btn')?.addEventListener('click', () => navigateTo('/'));
+  document.getElementById('back-to-invitation-btn')?.addEventListener('click', () => navigateTo('/'));
+  document.getElementById('admin-back-btn')?.addEventListener('click', () => navigateTo('/'));
 
   document.getElementById('copy-address-btn')?.addEventListener('click', async () => {
     const cfg = state.config;
     const text = cfg?.venue
       ? `${cfg.venue.name}, ${cfg.venue.addressLines.join(' ')}`
-      : 'Aishwaryaa Mahal A/C, 1/1180, Aishwaryaa Mahal Building, CSI Church, Alagar Kovil Main Rd, near RC School, opposite Kadachanendhal, Madurai, Tamil Nadu 625104';
+      : 'Aishwaryaa Mahal, 1/1180, Aishwaryaa Mahal Building, CSI Church, Alagar Kovil Main Rd, near RC School, opposite Kadachanendhal, Madurai, Tamil Nadu 625104';
     try {
       await navigator.clipboard.writeText(text);
       const btn = document.getElementById('copy-address-btn');
@@ -1092,7 +1189,7 @@ function initNavigation() {
         }, 2000);
       }
     } catch {
-      // Ignore clipboard permission errors
+      // Ignore clipboard errors
     }
   });
 
@@ -1139,7 +1236,7 @@ async function hydrateAdminDashboard() {
     if (gp) gp.value = cfg.groomParents || '';
     if (bp) bp.value = cfg.brideParents || '';
     if (msg) msg.value = cfg.invitationMessage || '';
-    if (curMusic) curMusic.textContent = cfg.music?.title || 'Mangala Vadyam · Bansuri & Santoor Melody';
+    if (curMusic) curMusic.textContent = cfg.music?.title || 'Mangala Vadyam \u00b7 Bansuri & Santoor Melody';
   }
 }
 
@@ -1183,12 +1280,12 @@ function renderAdminRsvpTable(query = '') {
       (r) => `
       <tr>
         <td><strong>${escapeHtml(r.guest_name)}</strong></td>
-        <td>${escapeHtml(r.contact_number || '—')}</td>
-        <td><span class="${r.attending === 'yes' ? 'badge-yes' : 'badge-no'}">${r.attending === 'yes' ? 'Yes, happily!' : 'Unable'}</span></td>
+        <td>${escapeHtml(r.contact_number || '\u2014')}</td>
+        <td><span>${r.attending === 'yes' ? 'Yes, happily!' : 'Unable'}</span></td>
         <td>${r.attending === 'yes' ? escapeHtml(r.guest_count) : '0'}</td>
-        <td>${escapeHtml(r.message || '—')}</td>
+        <td>${escapeHtml(r.message || '\u2014')}</td>
         <td>${escapeHtml(new Date(r.created_at).toLocaleDateString())}</td>
-        <td><button type="button" class="btn-delete-sm" data-delete-rsvp="${r.id}">Remove</button></td>
+        <td><button type="button" class="ib-btn" style="min-height:30px;padding:4px 10px;" data-delete-rsvp="${r.id}">Remove</button></td>
       </tr>`
     )
     .join('');
@@ -1216,10 +1313,8 @@ function renderAdminPhotos() {
       (p) => `
       <div class="admin-photo-item">
         <img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.caption || 'Wedding photograph')}" />
-        <div class="admin-photo-item-body">
-          <span>${escapeHtml(p.caption || 'Untitled Moment')}</span>
-          <button type="button" class="btn-delete-sm" data-delete-photo="${p.id}">Delete Photo</button>
-        </div>
+        <p style="font-size:12px;margin:6px 0;">${escapeHtml(p.caption || 'Untitled Moment')}</p>
+        <button type="button" class="ib-btn" style="min-height:30px;padding:4px 10px;" data-delete-photo="${p.id}">Delete</button>
       </div>`
     )
     .join('');
@@ -1328,7 +1423,7 @@ function initAdminPortal() {
       showFeedback(musicStatus, 'Restored default Carnatic wedding melody.', true);
       await loadConfig();
       const curMusic = document.getElementById('admin-current-music');
-      if (curMusic) curMusic.textContent = 'Mangala Vadyam · Bansuri & Santoor Melody';
+      if (curMusic) curMusic.textContent = 'Mangala Vadyam \u00b7 Bansuri & Santoor Melody';
     }
   });
 
@@ -1358,25 +1453,8 @@ function initAdminPortal() {
 }
 
 // ==========================================================================
-// SCROLL-DRIVEN TIMELINE VINE + SAVE TO CALENDAR (.ICS)
+// SAVE TO CALENDAR (.ICS)
 // ==========================================================================
-function initTimelineScrollProgress() {
-  const shell = document.querySelector('.timeline-shell');
-  const fill = document.getElementById('timeline-progress-fill');
-  if (!shell || !fill) return;
-
-  const updateLine = () => {
-    const rect = shell.getBoundingClientRect();
-    const viewH = window.innerHeight || 800;
-    const progress = Math.min(1, Math.max(0, (viewH * 0.65 - rect.top) / Math.max(rect.height, 1)));
-    fill.style.transform = `scaleY(${progress.toFixed(3)})`;
-  };
-
-  window.addEventListener('scroll', updateLine, { passive: true });
-  window.addEventListener('resize', updateLine);
-  updateLine();
-}
-
 function initCalendarButton() {
   const btn = document.getElementById('save-calendar-btn');
   if (!btn) return;
@@ -1389,7 +1467,7 @@ function initCalendarButton() {
       'SUMMARY:Dinesh Weds Vaishnavi - Subha Muhurtham',
       'DTSTART:20270225T040000Z',
       'DTEND:20270225T053000Z',
-      'LOCATION:Aishwaryaa Mahal A/C\\, Alagar Kovil Main Rd\\, Madurai\\, Tamil Nadu 625104',
+      'LOCATION:Aishwaryaa Mahal\\, Alagar Kovil Main Rd\\, Madurai\\, Tamil Nadu 625104',
       'DESCRIPTION:With the blessings of our families\\, join us for the wedding Muhurtham of Dinesh & Vaishnavi (9:30 AM IST).',
       'END:VEVENT',
       'END:VCALENDAR',
@@ -1412,13 +1490,13 @@ function initCalendarButton() {
 async function init() {
   injectStaticArt();
   initPetals();
+  initPromenadeIntro();
   initMusicControls();
   initNavigation();
   initSpotlightControls();
   initLightbox();
   initRsvpForm();
   initAdminPortal();
-  initTimelineScrollProgress();
   initCalendarButton();
 
   try {
