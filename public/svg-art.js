@@ -1,0 +1,383 @@
+// Bespoke South Indian Temple & Traditional Wedding SVG Artworks
+
+export function templeArchSVG() {
+  return `
+  <svg class="temple-arch-svg" viewBox="0 0 800 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D4AF37" />
+        <stop offset="50%" stop-color="#B08221" />
+        <stop offset="100%" stop-color="#8A6112" />
+      </linearGradient>
+      <linearGradient id="jasmineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="100%" stop-color="#ECE0C2" />
+      </linearGradient>
+    </defs>
+
+    <!-- Kalash / Gopuram Finial -->
+    <g transform="translate(400, 28)">
+      <path d="M0 -22 L4 -12 L-4 -12 Z" fill="url(#goldGrad)" />
+      <ellipse cx="0" cy="-7" rx="7" ry="6" fill="url(#goldGrad)" />
+      <path d="M-12 2 Q0 -6 12 2 L16 10 L-16 10 Z" fill="url(#goldGrad)" />
+      <path d="M-28 16 Q0 2 28 16 Q16 22 0 18 Q-16 22 -28 16 Z" fill="url(#goldGrad)" opacity="0.92" />
+    </g>
+
+    <!-- Outer Cusped Temple Arch -->
+    <path d="M40 292 L40 160 C40 116 85 92 130 82 C180 70 210 46 255 46 C305 46 345 28 400 28 C455 28 495 46 545 46 C590 46 620 70 670 82 C715 92 760 116 760 160 L760 292"
+          stroke="url(#goldGrad)" stroke-width="3" fill="none" />
+    <path d="M58 292 L58 167 C58 130 98 109 140 99 C188 87 218 65 260 65 C308 65 348 46 400 46 C452 46 492 65 540 65 C582 65 612 87 660 99 C702 109 742 130 742 167 L742 292"
+          stroke="url(#goldGrad)" stroke-width="1.3" stroke-dasharray="6 4" fill="none" opacity="0.82" />
+
+    <!-- Hanging Jasmine & Marigold Toranam Garlands -->
+    <g opacity="0.96">
+      <path d="M82 136 Q175 186 265 106" stroke="#6E8235" stroke-width="2" fill="none" />
+      <circle cx="110" cy="148" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="132" cy="156" r="6" fill="#E89620" />
+      <circle cx="156" cy="159" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="180" cy="156" r="6" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="204" cy="148" r="6" fill="#E89620" />
+      <circle cx="228" cy="134" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="248" cy="120" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+
+      <path d="M265 106 Q400 170 535 106" stroke="#6E8235" stroke-width="2" fill="none" />
+      <circle cx="295" cy="122" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="322" cy="132" r="6" fill="#E89620" />
+      <circle cx="350" cy="139" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="376" cy="143" r="5.5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="400" cy="145" r="7" fill="#C94A29" />
+      <circle cx="424" cy="143" r="5.5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="450" cy="139" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="478" cy="132" r="6" fill="#E89620" />
+      <circle cx="505" cy="122" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+
+      <path d="M535 106 Q625 186 718 136" stroke="#6E8235" stroke-width="2" fill="none" />
+      <circle cx="552" cy="120" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="572" cy="134" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="596" cy="148" r="6" fill="#E89620" />
+      <circle cx="620" cy="156" r="6" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="644" cy="159" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="668" cy="156" r="6" fill="#E89620" />
+      <circle cx="690" cy="148" r="5" fill="url(#jasmineGrad)" stroke="#D9CEB2" stroke-width="0.6" />
+
+      <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+        <line x1="82" y1="138" x2="82" y2="196" stroke-dasharray="2 7" />
+        <line x1="265" y1="108" x2="265" y2="148" stroke-dasharray="2 7" />
+        <line x1="535" y1="108" x2="535" y2="148" stroke-dasharray="2 7" />
+        <line x1="718" y1="138" x2="718" y2="196" stroke-dasharray="2 7" />
+      </g>
+      <circle cx="82" cy="203" r="5" fill="#E89620" />
+      <circle cx="718" cy="203" r="5" fill="#E89620" />
+      <circle cx="400" cy="161" r="5" fill="#FFFFFF" stroke="#D9CEB2" stroke-width="0.6" />
+      <circle cx="400" cy="173" r="5" fill="#E89620" />
+    </g>
+
+    <!-- Temple Pillars -->
+    <g stroke="url(#goldGrad)" stroke-width="1.8" fill="none" opacity="0.72">
+      <rect x="30" y="165" width="20" height="127" rx="2" />
+      <line x1="24" y1="165" x2="56" y2="165" stroke-width="2.5" />
+      <line x1="24" y1="288" x2="56" y2="288" stroke-width="2.5" />
+      <rect x="750" y="165" width="20" height="127" rx="2" />
+      <line x1="744" y1="165" x2="776" y2="165" stroke-width="2.5" />
+      <line x1="744" y1="288" x2="776" y2="288" stroke-width="2.5" />
+    </g>
+  </svg>`;
+}
+
+export function brassLampSVG(side = 'left') {
+  return `
+  <svg class="brass-lamp-svg lamp-${side}" viewBox="0 0 110 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass-${side}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8C6214" />
+        <stop offset="40%" stop-color="#E7C262" />
+        <stop offset="70%" stop-color="#C0902B" />
+        <stop offset="100%" stop-color="#7A5310" />
+      </linearGradient>
+      <radialGradient id="flameGlow-${side}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFE680" stop-opacity="0.85" />
+        <stop offset="50%" stop-color="#FFA726" stop-opacity="0.38" />
+        <stop offset="100%" stop-color="#FF7A00" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <circle class="lamp-glow" cx="55" cy="40" r="32" fill="url(#flameGlow-${side})" />
+    <path class="lamp-flame" d="M55 18 C61 28 62 37 55 41 C48 37 49 28 55 18 Z" fill="#FF9800" />
+    <path class="lamp-flame" d="M55 24 C58 30 58 36 55 39 C52 36 52 30 55 24 Z" fill="#FFF3B0" />
+    <path class="lamp-flame-side" d="M29 44 C33 50 33 56 29 58 C25 56 25 50 29 44 Z" fill="#FFA726" />
+    <path class="lamp-flame-side" d="M81 44 C85 50 85 56 81 58 C77 56 77 50 81 44 Z" fill="#FFA726" />
+
+    <path d="M55 34 L59 42 L51 42 Z" fill="url(#brass-${side})" />
+    <circle cx="55" cy="46" r="4.5" fill="url(#brass-${side})" />
+
+    <path d="M24 58 Q55 72 86 58 L78 70 Q55 78 32 70 Z" fill="url(#brass-${side})" />
+    <ellipse cx="55" cy="58" rx="28" ry="4" fill="#9E6E1B" />
+
+    <rect x="51" y="72" width="8" height="92" rx="3" fill="url(#brass-${side})" />
+    <ellipse cx="55" cy="88" rx="11" ry="4.5" fill="url(#brass-${side})" />
+    <ellipse cx="55" cy="116" rx="9" ry="4" fill="url(#brass-${side})" />
+    <ellipse cx="55" cy="144" rx="12" ry="5" fill="url(#brass-${side})" />
+
+    <path d="M36 164 L74 164 L82 178 L28 178 Z" fill="url(#brass-${side})" />
+    <path d="M24 178 L86 178 L92 192 L18 192 Z" fill="url(#brass-${side})" />
+    <rect x="14" y="192" width="82" height="7" rx="3" fill="#8C6214" />
+  </svg>`;
+}
+
+export function omVinayagarSVG() {
+  const om = `
+    <div class="om-badge" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="28" fill="#FFFDF8" stroke="#D4A63A" stroke-width="1.6" />
+        <text x="32" y="42" text-anchor="middle" fill="#8C1D2B" font-family="Georgia, serif" font-size="28" font-weight="bold">ॐ</text>
+      </svg>
+    </div>`;
+
+  return `
+  <div class="sacred-emblem-row" aria-label="Sacred Om and Lord Vinayagar calligraphic logo">
+    ${om}
+    <div class="vinayagar-badge" aria-hidden="true">
+      <svg class="vinayagar-svg" viewBox="0 0 180 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vinMaroon" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#A32030" />
+            <stop offset="55%" stop-color="#7D1524" />
+            <stop offset="100%" stop-color="#5B0E1A" />
+          </linearGradient>
+          <linearGradient id="vinGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F6DE8A" />
+            <stop offset="50%" stop-color="#DFAB3B" />
+            <stop offset="100%" stop-color="#B9831D" />
+          </linearGradient>
+        </defs>
+
+        <!-- Tiered Crown (Makuta) -->
+        <path d="M98 10 C102 15 103 22 97 25 C92 22 94 15 98 10 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.4" />
+        <path d="M84 31 Q97 23 110 31 Q97 28 84 31 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" />
+        <path d="M77 39 Q97 29 117 39 Q97 35 77 39 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" />
+        <path d="M70 48 Q97 36 124 48 Q97 43 70 48 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" />
+
+        <!-- Right Flowing Ear -->
+        <path d="M107 95 C116 74 134 65 148 69 C136 86 134 114 128 128 C122 140 109 144 100 140 C114 137 121 124 121 108 C121 94 114 90 107 95 Z"
+              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M113 92 C121 79 131 74 140 74" stroke="url(#vinGold)" stroke-width="1.2" stroke-dasharray="1 4.5" stroke-linecap="round" />
+
+        <!-- Main Calligraphic Head & Coiled Trunk -->
+        <path d="M108 98
+                 C108 66 86 52 65 62
+                 C44 72 34 100 42 126
+                 C48 144 65 157 78 171
+                 C88 182 86 196 74 201
+                 C62 205 51 196 54 185
+                 C56 177 65 174 71 179
+                 C75 182 74 188 70 190
+                 C66 191 63 187 65 184
+                 C60 185 60 192 66 194
+                 C74 196 80 188 75 179
+                 C69 169 57 166 50 175
+                 C41 187 49 207 69 208
+                 C90 209 101 190 93 171
+                 C86 154 67 140 60 123
+                 C53 105 58 81 74 73
+                 C88 66 101 76 104 97 Z"
+              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- Dotted Gold Bead Line Along Forehead & Trunk -->
+        <path d="M97 73 C82 61 60 66 50 86 C41 104 46 127 61 144 C73 158 87 171 86 187 C85 198 73 204 62 200"
+              stroke="#F7DF8E" stroke-width="2" stroke-dasharray="0.5 6.5" stroke-linecap="round" fill="none" />
+
+        <!-- Subtle Cheek Curve -->
+        <path d="M103 102 C104 119 95 134 83 139" stroke="url(#vinGold)" stroke-width="1.6" stroke-linecap="round" fill="none" />
+
+        <!-- Serene Stylized Eye -->
+        <path d="M74 96 C80 90 89 91 93 87" stroke="url(#vinGold)" stroke-width="2.1" stroke-linecap="round" fill="none" />
+        <path d="M75 100 C80 104 87 103 91 98 C87 95 80 95 75 100 Z" stroke="url(#vinGold)" stroke-width="1.5" fill="none" />
+        <circle cx="83" cy="99" r="1.8" fill="url(#vinGold)" />
+
+        <!-- Curved Tusks (Danta) -->
+        <path d="M72 128 C61 141 47 151 34 159 C47 155 64 147 77 134 Z"
+              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M51 128 C41 134 32 141 26 149 C35 144 45 138 54 132 Z"
+              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+    ${om}
+  </div>`;
+}
+
+export function mahalVenueSVG() {
+  return `
+  <svg class="mahal-venue-svg" viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Aishwaryaa Mahal traditional South Indian wedding mandapam illustration">
+    <defs>
+      <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#5B1120" />
+        <stop offset="55%" stop-color="#8B2134" />
+        <stop offset="100%" stop-color="#D49A54" />
+      </linearGradient>
+      <linearGradient id="stoneCream" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9EB" />
+        <stop offset="100%" stop-color="#EAD4AC" />
+      </linearGradient>
+      <linearGradient id="mahalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F7E199" />
+        <stop offset="50%" stop-color="#D4A63A" />
+        <stop offset="100%" stop-color="#966D18" />
+      </linearGradient>
+      <radialGradient id="hallWarmth" cx="50%" cy="62%" r="48%">
+        <stop offset="0%" stop-color="#FFE79E" stop-opacity="0.95" />
+        <stop offset="55%" stop-color="#F2B84B" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#6E1423" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Evening Sky Backdrop -->
+    <rect x="0" y="0" width="420" height="290" rx="14" fill="url(#skyGrad)" />
+    <!-- Subtle Stars -->
+    <circle cx="48" cy="36" r="1.4" fill="#FFF3C4" opacity="0.8" />
+    <circle cx="105" cy="24" r="1.2" fill="#FFF3C4" opacity="0.7" />
+    <circle cx="322" cy="28" r="1.5" fill="#FFF3C4" opacity="0.85" />
+    <circle cx="376" cy="46" r="1.3" fill="#FFF3C4" opacity="0.7" />
+
+    <!-- Gopuram / Mandapam Crown -->
+    <path d="M168 58 L210 26 L252 58 Z" fill="url(#mahalGold)" stroke="#6E1423" stroke-width="1.5" />
+    <circle cx="210" cy="20" r="4" fill="#FFF3C4" />
+    <rect x="135" y="56" width="150" height="18" rx="3" fill="url(#stoneCream)" stroke="url(#mahalGold)" stroke-width="2" />
+
+    <!-- Main Mahal Roof Cornice -->
+    <rect x="34" y="74" width="352" height="16" rx="4" fill="url(#mahalGold)" />
+    <rect x="44" y="90" width="332" height="156" fill="url(#stoneCream)" />
+
+    <!-- Warm Illuminated Central Grand Hallway -->
+    <path d="M126 246 L126 146 C126 112 294 112 294 146 L294 246 Z" fill="#4B0C17" stroke="url(#mahalGold)" stroke-width="3" />
+    <ellipse cx="210" cy="188" rx="95" ry="68" fill="url(#hallWarmth)" />
+
+    <!-- Grand Double Doors / Mandapam Interior -->
+    <path d="M162 246 L162 168 C162 145 258 145 258 168 L258 246 Z" fill="#FBEAC7" opacity="0.92" />
+    <line x1="210" y1="152" x2="210" y2="246" stroke="#8C5E14" stroke-width="1.6" />
+
+    <!-- Four Traditional Carved Pillars -->
+    <g fill="url(#stoneCream)" stroke="url(#mahalGold)" stroke-width="1.8">
+      <rect x="58" y="96" width="22" height="150" rx="2" />
+      <rect x="100" y="96" width="20" height="150" rx="2" />
+      <rect x="300" y="96" width="20" height="150" rx="2" />
+      <rect x="340" y="96" width="22" height="150" rx="2" />
+    </g>
+
+    <!-- Hanging Jasmine & Marigold Toranams Across Archway -->
+    <path d="M58 104 Q134 142 210 104 Q286 142 362 104" stroke="#5A7D32" stroke-width="2.5" fill="none" />
+    <g>
+      <circle cx="90" cy="116" r="4.5" fill="#FFFFFF" />
+      <circle cx="115" cy="122" r="5" fill="#F59E0B" />
+      <circle cx="142" cy="123" r="4.5" fill="#FFFFFF" />
+      <circle cx="168" cy="119" r="5" fill="#EA580C" />
+      <circle cx="192" cy="112" r="4.5" fill="#FFFFFF" />
+      <circle cx="210" cy="108" r="5.5" fill="#D94625" />
+      <circle cx="228" cy="112" r="4.5" fill="#FFFFFF" />
+      <circle cx="252" cy="119" r="5" fill="#EA580C" />
+      <circle cx="278" cy="123" r="4.5" fill="#FFFFFF" />
+      <circle cx="305" cy="122" r="5" fill="#F59E0B" />
+      <circle cx="330" cy="116" r="4.5" fill="#FFFFFF" />
+    </g>
+
+    <!-- Pair of Glowing Brass Kuthuvilakku Lamps at Entrance -->
+    <g>
+      <rect x="137" y="216" width="8" height="28" rx="2" fill="url(#mahalGold)" />
+      <ellipse cx="141" cy="215" rx="9" ry="3" fill="url(#mahalGold)" />
+      <path d="M141 202 C145 208 145 213 141 215 C137 213 137 208 141 202 Z" fill="#FFE066" />
+      <rect x="275" y="216" width="8" height="28" rx="2" fill="url(#mahalGold)" />
+      <ellipse cx="279" cy="215" rx="9" ry="3" fill="url(#mahalGold)" />
+      <path d="M279 202 C283 208 283 213 279 215 C275 213 275 208 279 202 Z" fill="#FFE066" />
+    </g>
+
+    <!-- Ceremonial Steps & Banana Leaf Pillars Accent -->
+    <rect x="26" y="246" width="368" height="14" rx="3" fill="url(#mahalGold)" />
+    <rect x="14" y="260" width="392" height="14" rx="3" fill="#7D192B" stroke="url(#mahalGold)" stroke-width="1.2" />
+    <text x="210" y="271" text-anchor="middle" fill="#FFF3C4" font-family="Georgia, serif" font-size="9.5" letter-spacing="2">AISHWARYAA MAHAL · MADURAI</text>
+  </svg>`;
+}
+
+export function kolamDividerSVG() {
+  return `
+  <svg class="kolam-divider-svg" viewBox="0 0 360 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="12" y1="18" x2="132" y2="18" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+    <line x1="228" y1="18" x2="348" y2="18" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+    <circle cx="136" cy="18" r="2.5" fill="currentColor" opacity="0.7" />
+    <circle cx="224" cy="18" r="2.5" fill="currentColor" opacity="0.7" />
+    <path d="M180 5 C185 11 186 16 180 22 C174 16 175 11 180 5 Z" fill="currentColor" opacity="0.88" />
+    <path d="M180 31 C185 25 186 20 180 14 C174 20 175 25 180 31 Z" fill="currentColor" opacity="0.45" />
+    <path d="M162 18 C168 12 174 13 178 18 C174 23 168 24 162 18 Z" fill="currentColor" opacity="0.72" />
+    <path d="M198 18 C192 12 186 13 182 18 C186 23 192 24 198 18 Z" fill="currentColor" opacity="0.72" />
+    <circle cx="150" cy="18" r="3" stroke="currentColor" stroke-width="1.2" />
+    <circle cx="210" cy="18" r="3" stroke="currentColor" stroke-width="1.2" />
+  </svg>`;
+}
+
+export function eventIllustrationSVG(eventId) {
+  switch (eventId) {
+    case 'haldi':
+      return `
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="44" cy="44" r="40" fill="#FFF3D1" stroke="#D4AF37" stroke-width="1.5" />
+        <path d="M22 46 Q14 30 28 24 Q34 36 26 48 Z" fill="#4D7C3F" />
+        <path d="M66 46 Q74 30 60 24 Q54 36 62 48 Z" fill="#4D7C3F" />
+        <path d="M22 48 Q44 68 66 48 L60 62 Q44 70 28 62 Z" fill="#C89B34" />
+        <ellipse cx="44" cy="48" rx="22" ry="7" fill="#F2B705" stroke="#9A721E" stroke-width="1.2" />
+        <circle cx="36" cy="36" r="5" fill="#F59E0B" />
+        <circle cx="52" cy="34" r="5.5" fill="#EA580C" />
+        <circle cx="44" cy="28" r="4.5" fill="#FBBF24" />
+      </svg>`;
+    case 'naandi':
+      return `
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="44" cy="44" r="40" fill="#FDF2E9" stroke="#D4AF37" stroke-width="1.5" />
+        <path d="M44 34 L25 22 Q28 36 38 38 Z" fill="#3F7035" />
+        <path d="M44 34 L63 22 Q60 36 50 38 Z" fill="#3F7035" />
+        <path d="M44 32 L36 16 Q44 20 44 34 Z" fill="#528A44" />
+        <path d="M44 32 L52 16 Q44 20 44 34 Z" fill="#528A44" />
+        <ellipse cx="44" cy="33" rx="9" ry="11" fill="#7C4A26" />
+        <path d="M33 41 L55 41 L51 46 C61 52 60 66 44 68 C28 66 27 52 37 46 Z" fill="#D4AF37" stroke="#8C6214" stroke-width="1.2" />
+        <path d="M35 55 Q44 60 53 55" stroke="#6E1423" stroke-width="2" fill="none" />
+        <circle cx="44" cy="54" r="2.2" fill="#6E1423" />
+      </svg>`;
+    case 'janavasam':
+      return `
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="44" cy="44" r="40" fill="#FBECEE" stroke="#D4AF37" stroke-width="1.5" />
+        <line x1="44" y1="20" x2="44" y2="70" stroke="#9A721E" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M18 42 Q44 18 70 42 Q58 46 44 43 Q30 46 18 42 Z" fill="#7D192B" stroke="#D4AF37" stroke-width="1.6" />
+        <path d="M23 43 L23 49 M33 44 L33 50 M44 43 L44 50 M55 44 L55 50 M65 43 L65 49" stroke="#F2D479" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="44" cy="21" r="3" fill="#D4AF37" />
+        <path d="M27 64 Q44 72 61 64" stroke="#E89A25" stroke-width="3" stroke-linecap="round" fill="none" />
+        <circle cx="34" cy="66" r="2.5" fill="#FFFDF8" />
+        <circle cx="44" cy="68" r="2.5" fill="#FFFDF8" />
+        <circle cx="54" cy="66" r="2.5" fill="#FFFDF8" />
+      </svg>`;
+    case 'sangeet':
+      return `
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="44" cy="44" r="40" fill="#FDF2E9" stroke="#D4AF37" stroke-width="1.5" />
+        <circle cx="30" cy="56" r="12" fill="#8C4A1F" stroke="#D4AF37" stroke-width="1.6" />
+        <circle cx="30" cy="56" r="5" fill="#D4AF37" opacity="0.6" />
+        <line x1="38" y1="48" x2="62" y2="24" stroke="#6E3514" stroke-width="5" stroke-linecap="round" />
+        <circle cx="63" cy="23" r="5" fill="#D4AF37" />
+        <line x1="34" y1="52" x2="60" y2="26" stroke="#F7E3A1" stroke-width="1" />
+        <path d="M56 50 L56 38 L65 36 L65 48" stroke="#7D192B" stroke-width="1.8" fill="none" />
+        <circle cx="54" cy="50" r="2.5" fill="#7D192B" />
+        <circle cx="63" cy="48" r="2.5" fill="#7D192B" />
+      </svg>`;
+    case 'muhurtham':
+    default:
+      return `
+      <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="48" cy="48" r="44" fill="#6E1423" stroke="#E4C36E" stroke-width="2" />
+        <circle cx="48" cy="48" r="39" stroke="#D4AF37" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7" />
+        <path d="M24 72 L24 40 Q48 22 72 40 L72 72" stroke="#F2D479" stroke-width="2" fill="none" />
+        <path d="M35 38 Q48 64 61 38" stroke="#F7E3A1" stroke-width="2.2" fill="none" />
+        <circle cx="48" cy="54" r="5.5" fill="#F2D479" stroke="#8C6214" stroke-width="1" />
+        <circle cx="42" cy="51" r="2.5" fill="#EA580C" />
+        <circle cx="54" cy="51" r="2.5" fill="#EA580C" />
+        <path d="M32 68 Q48 76 64 68" stroke="#FFFDF8" stroke-width="2.2" stroke-dasharray="2 4" fill="none" />
+        <path d="M48 24 L51 30 L45 30 Z" fill="#F2D479" />
+      </svg>`;
+  }
+}

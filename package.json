@@ -1,0 +1,13 @@
+{
+  "name": "dinesh-weds-vaishnavi",
+  "version": "1.0.0",
+  "description": "Traditional South Indian Wedding Invitation Website for Dinesh & Vaishnavi",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
