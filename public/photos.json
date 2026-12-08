@@ -1,0 +1,24 @@
+{
+  "photos": [
+    {
+      "id": 1,
+      "url": "/uploads/photos/moment-1796708572917-cba209fc.jpeg",
+      "caption": "Engagement Moment 1"
+    },
+    {
+      "id": 2,
+      "url": "/uploads/photos/moment-1796708582602-712e9e4a.jpeg",
+      "caption": "Engagement Moment 2"
+    },
+    {
+      "id": 3,
+      "url": "/uploads/photos/moment-1796708593455-f7a128b2.jpeg",
+      "caption": "Engagement Moment 3"
+    },
+    {
+      "id": 4,
+      "url": "/uploads/photos/moment-1796708662771-16e4dc7e.jpeg",
+      "caption": "Engagement Moment 4"
+    }
+  ]
+}
