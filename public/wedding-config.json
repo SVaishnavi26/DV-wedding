@@ -73,7 +73,8 @@
     "Looking forward to celebrating with you!"
   ],
   "music": {
-    "customFile": "wedding-music-1796711409935.mp3",
-    "title": "classical"
-  }
+  "customFile": "wedding-music-1796711409935.mp3",
+  "title": "Custom Wedding Melody",
+  "audioUrl": "/uploads/audio/wedding-music-1796711409935.mp3"
+}
 }
