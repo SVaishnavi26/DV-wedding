@@ -128,8 +128,8 @@ export function omVinayagarSVG() {
   const om = `
     <div class="om-badge" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="32" r="28" fill="#FFFDF8" stroke="#D4A63A" stroke-width="1.6" />
-        <text x="32" y="42" text-anchor="middle" fill="#8C1D2B" font-family="Georgia, serif" font-size="28" font-weight="bold">ॐ</text>
+        <circle cx="32" cy="32" r="28" fill="#FFFDFB" stroke="#D4A656" stroke-width="1.6" />
+        <text x="32" y="42" text-anchor="middle" fill="#B5445A" font-family="Georgia, serif" font-size="28" font-weight="bold">ॐ</text>
       </svg>
     </div>`;
 
@@ -139,27 +139,27 @@ export function omVinayagarSVG() {
     <div class="vinayagar-badge" aria-hidden="true">
       <svg class="vinayagar-svg" viewBox="0 0 180 215" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="vinMaroon" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#A32030" />
-            <stop offset="55%" stop-color="#7D1524" />
-            <stop offset="100%" stop-color="#5B0E1A" />
+          <linearGradient id="vinBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D16075" />
+            <stop offset="55%" stop-color="#B5445A" />
+            <stop offset="100%" stop-color="#872B3E" />
           </linearGradient>
           <linearGradient id="vinGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F6DE8A" />
-            <stop offset="50%" stop-color="#DFAB3B" />
-            <stop offset="100%" stop-color="#B9831D" />
+            <stop offset="0%" stop-color="#F8E4AE" />
+            <stop offset="50%" stop-color="#D9A84E" />
+            <stop offset="100%" stop-color="#B38028" />
           </linearGradient>
         </defs>
 
         <!-- Tiered Crown (Makuta) -->
-        <path d="M98 10 C102 15 103 22 97 25 C92 22 94 15 98 10 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.4" />
-        <path d="M84 31 Q97 23 110 31 Q97 28 84 31 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" />
-        <path d="M77 39 Q97 29 117 39 Q97 35 77 39 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" />
-        <path d="M70 48 Q97 36 124 48 Q97 43 70 48 Z" fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" />
+        <path d="M98 10 C102 15 103 22 97 25 C92 22 94 15 98 10 Z" fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.4" />
+        <path d="M84 31 Q97 23 110 31 Q97 28 84 31 Z" fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.2" />
+        <path d="M77 39 Q97 29 117 39 Q97 35 77 39 Z" fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.2" />
+        <path d="M70 48 Q97 36 124 48 Q97 43 70 48 Z" fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.2" />
 
         <!-- Right Flowing Ear -->
         <path d="M107 95 C116 74 134 65 148 69 C136 86 134 114 128 128 C122 140 109 144 100 140 C114 137 121 124 121 108 C121 94 114 90 107 95 Z"
-              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.6" stroke-linejoin="round" />
+              fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.6" stroke-linejoin="round" />
         <path d="M113 92 C121 79 131 74 140 74" stroke="url(#vinGold)" stroke-width="1.2" stroke-dasharray="1 4.5" stroke-linecap="round" />
 
         <!-- Main Calligraphic Head & Coiled Trunk -->
@@ -180,7 +180,7 @@ export function omVinayagarSVG() {
                  C86 154 67 140 60 123
                  C53 105 58 81 74 73
                  C88 66 101 76 104 97 Z"
-              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.8" stroke-linejoin="round" />
+              fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.8" stroke-linejoin="round" />
 
         <!-- Dotted Gold Bead Line Along Forehead & Trunk -->
         <path d="M97 73 C82 61 60 66 50 86 C41 104 46 127 61 144 C73 158 87 171 86 187 C85 198 73 204 62 200"
@@ -196,9 +196,9 @@ export function omVinayagarSVG() {
 
         <!-- Curved Tusks (Danta) -->
         <path d="M72 128 C61 141 47 151 34 159 C47 155 64 147 77 134 Z"
-              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.3" stroke-linejoin="round" />
+              fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.3" stroke-linejoin="round" />
         <path d="M51 128 C41 134 32 141 26 149 C35 144 45 138 54 132 Z"
-              fill="url(#vinMaroon)" stroke="url(#vinGold)" stroke-width="1.2" stroke-linejoin="round" />
+              fill="url(#vinBlue)" stroke="url(#vinGold)" stroke-width="1.2" stroke-linejoin="round" />
       </svg>
     </div>
     ${om}
@@ -342,9 +342,9 @@ export function eventIllustrationSVG(eventId) {
     case 'janavasam':
       return `
       <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="44" cy="44" r="40" fill="#FBECEE" stroke="#D4AF37" stroke-width="1.5" />
+        <circle cx="44" cy="44" r="40" fill="#FDF2F4" stroke="#D4A656" stroke-width="1.5" />
         <line x1="44" y1="20" x2="44" y2="70" stroke="#9A721E" stroke-width="2.5" stroke-linecap="round" />
-        <path d="M18 42 Q44 18 70 42 Q58 46 44 43 Q30 46 18 42 Z" fill="#7D192B" stroke="#D4AF37" stroke-width="1.6" />
+        <path d="M18 42 Q44 18 70 42 Q58 46 44 43 Q30 46 18 42 Z" fill="#B5445A" stroke="#E7C66E" stroke-width="1.6" />
         <path d="M23 43 L23 49 M33 44 L33 50 M44 43 L44 50 M55 44 L55 50 M65 43 L65 49" stroke="#F2D479" stroke-width="1.6" stroke-linecap="round" />
         <circle cx="44" cy="21" r="3" fill="#D4AF37" />
         <path d="M27 64 Q44 72 61 64" stroke="#E89A25" stroke-width="3" stroke-linecap="round" fill="none" />
@@ -355,29 +355,129 @@ export function eventIllustrationSVG(eventId) {
     case 'sangeet':
       return `
       <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="44" cy="44" r="40" fill="#FDF2E9" stroke="#D4AF37" stroke-width="1.5" />
+        <circle cx="44" cy="44" r="40" fill="#FAF4EE" stroke="#D4A656" stroke-width="1.5" />
         <circle cx="30" cy="56" r="12" fill="#8C4A1F" stroke="#D4AF37" stroke-width="1.6" />
         <circle cx="30" cy="56" r="5" fill="#D4AF37" opacity="0.6" />
         <line x1="38" y1="48" x2="62" y2="24" stroke="#6E3514" stroke-width="5" stroke-linecap="round" />
         <circle cx="63" cy="23" r="5" fill="#D4AF37" />
         <line x1="34" y1="52" x2="60" y2="26" stroke="#F7E3A1" stroke-width="1" />
-        <path d="M56 50 L56 38 L65 36 L65 48" stroke="#7D192B" stroke-width="1.8" fill="none" />
-        <circle cx="54" cy="50" r="2.5" fill="#7D192B" />
-        <circle cx="63" cy="48" r="2.5" fill="#7D192B" />
+        <path d="M56 50 L56 38 L65 36 L65 48" stroke="#B5445A" stroke-width="1.8" fill="none" />
+        <circle cx="54" cy="50" r="2.5" fill="#B5445A" />
+        <circle cx="63" cy="48" r="2.5" fill="#B5445A" />
       </svg>`;
     case 'muhurtham':
     default:
       return `
       <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="48" cy="48" r="44" fill="#6E1423" stroke="#E4C36E" stroke-width="2" />
-        <circle cx="48" cy="48" r="39" stroke="#D4AF37" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7" />
-        <path d="M24 72 L24 40 Q48 22 72 40 L72 72" stroke="#F2D479" stroke-width="2" fill="none" />
-        <path d="M35 38 Q48 64 61 38" stroke="#F7E3A1" stroke-width="2.2" fill="none" />
-        <circle cx="48" cy="54" r="5.5" fill="#F2D479" stroke="#8C6214" stroke-width="1" />
-        <circle cx="42" cy="51" r="2.5" fill="#EA580C" />
-        <circle cx="54" cy="51" r="2.5" fill="#EA580C" />
-        <path d="M32 68 Q48 76 64 68" stroke="#FFFDF8" stroke-width="2.2" stroke-dasharray="2 4" fill="none" />
-        <path d="M48 24 L51 30 L45 30 Z" fill="#F2D479" />
+        <circle cx="48" cy="48" r="44" fill="#FDF2F4" stroke="#E4B86E" stroke-width="2" />
+        <circle cx="48" cy="48" r="39" stroke="#D65B7A" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.55" />
+        <!-- Intertwined Wedding Rings + Mangalsutra Motif -->
+        <circle cx="38" cy="52" r="14" stroke="#D4A63A" stroke-width="3.2" fill="none" />
+        <circle cx="58" cy="52" r="14" stroke="#D4A63A" stroke-width="3.2" fill="none" />
+        <path d="M48 25 L52 33 L48 39 L44 33 Z" fill="#D65B7A" stroke="#F7E3A1" stroke-width="1" />
+        <path d="M30 70 Q48 78 66 70" stroke="#D65B7A" stroke-width="2" stroke-dasharray="2 4" fill="none" />
       </svg>`;
   }
+}
+
+export function reachingHandsSVG() {
+  return `
+  <svg class="reaching-hands-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Left Groom Sleeve & Hand -->
+    <g class="hand-left">
+      <path d="M-10 46 L96 62 L88 106 L-10 96 Z" fill="#9BBCE3" stroke="#7A9EC9" stroke-width="1.5" />
+      <path d="M88 61 L102 64 L94 107 L80 105 Z" fill="#FFFFFF" opacity="0.7" />
+      <!-- Hand & Reaching Fingers -->
+      <path d="M96 68 C116 68 134 74 152 79 C158 81 157 88 150 88 L130 85 C138 89 144 92 142 97 C140 101 132 100 124 96 C128 101 124 106 117 104 C106 102 96 99 89 96 Z"
+            fill="#F6D5BE" stroke="#D9AD92" stroke-width="1.4" stroke-linejoin="round" />
+    </g>
+
+    <!-- Right Bride Sleeve & Hand -->
+    <g class="hand-right">
+      <path d="M370 46 L264 62 L272 106 L370 96 Z" fill="#F4B6C4" stroke="#DA8FA0" stroke-width="1.5" />
+      <path d="M272 61 L258 64 L266 107 L280 105 Z" fill="#FFF8FA" opacity="0.75" />
+      <!-- Hand & Reaching Fingers -->
+      <path d="M264 68 C244 68 226 74 208 79 C202 81 203 88 210 88 L230 85 C222 89 216 92 218 97 C220 101 228 100 236 96 C232 101 236 106 243 104 C254 102 264 99 271 96 Z"
+            fill="#F8DAC5" stroke="#D9AD92" stroke-width="1.4" stroke-linejoin="round" />
+    </g>
+
+    <!-- Tiny Heart Spark Between Fingertips -->
+    <g class="hands-heart-spark" transform="translate(180, 74)">
+      <path d="M0 9 C-9 2 -11 -7 -4 -10 C0 -12 0 -7 0 -7 C0 -7 0 -12 4 -10 C11 -7 9 2 0 9 Z" fill="#E36A84" />
+      <circle cx="-13" cy="-8" r="2" fill="#E7C66E" />
+      <circle cx="13" cy="-8" r="2" fill="#E7C66E" />
+      <circle cx="0" cy="-16" r="1.8" fill="#F4B6C4" />
+    </g>
+  </svg>`;
+}
+
+export function floralCornerSVG() {
+  return `
+  <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Soft sage leaves -->
+    <path d="M10 10 C32 18 44 38 36 58 C20 46 12 28 10 10 Z" fill="#8AA882" opacity="0.78" />
+    <path d="M34 4 C58 8 76 22 76 42 C56 38 40 24 34 4 Z" fill="#A5C09D" opacity="0.75" />
+    <path d="M4 38 C22 46 34 64 26 84 C12 72 4 56 4 38 Z" fill="#A5C09D" opacity="0.7" />
+    <path d="M52 28 C78 24 98 34 108 50 C86 52 66 44 52 28 Z" fill="#7D9C75" opacity="0.6" />
+    <!-- Blush rose blossoms -->
+    <g transform="translate(26, 26)">
+      <circle cx="0" cy="-10" r="9" fill="#F6C5CE" />
+      <circle cx="10" cy="-3" r="9" fill="#F3B8C3" />
+      <circle cx="6" cy="8" r="9" fill="#F6C5CE" />
+      <circle cx="-6" cy="8" r="9" fill="#F3B8C3" />
+      <circle cx="-10" cy="-3" r="9" fill="#FAD4DB" />
+      <circle cx="0" cy="0" r="6" fill="#E893A4" />
+      <circle cx="0" cy="0" r="2.5" fill="#F7DF8E" />
+    </g>
+    <g transform="translate(68, 18) scale(0.75)">
+      <circle cx="0" cy="-10" r="9" fill="#FAD4DB" />
+      <circle cx="10" cy="-3" r="9" fill="#F3B8C3" />
+      <circle cx="6" cy="8" r="9" fill="#FAD4DB" />
+      <circle cx="-6" cy="8" r="9" fill="#F6C5CE" />
+      <circle cx="-10" cy="-3" r="9" fill="#F3B8C3" />
+      <circle cx="0" cy="0" r="5" fill="#DF7E91" />
+    </g>
+    <g transform="translate(20, 68) scale(0.68)">
+      <circle cx="0" cy="-10" r="9" fill="#FFF6EC" />
+      <circle cx="10" cy="-3" r="9" fill="#FCE5EA" />
+      <circle cx="6" cy="8" r="9" fill="#FFF6EC" />
+      <circle cx="-6" cy="8" r="9" fill="#FAD4DB" />
+      <circle cx="-10" cy="-3" r="9" fill="#FCE5EA" />
+      <circle cx="0" cy="0" r="4.5" fill="#E7C66E" />
+    </g>
+    <!-- Delicate golden dots -->
+    <circle cx="96" cy="18" r="2" fill="#D9A84E" opacity="0.7" />
+    <circle cx="44" cy="64" r="2" fill="#D9A84E" opacity="0.65" />
+    <circle cx="18" cy="100" r="1.8" fill="#D9A84E" opacity="0.6" />
+  </svg>`;
+}
+
+export function toranamHeaderSVG() {
+  return `
+  <svg class="toranam-svg" viewBox="0 0 800 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 10 Q100 32 200 12 Q300 34 400 12 Q500 34 600 12 Q700 32 800 10" stroke="#C99E38" stroke-width="1.6" fill="none" />
+    <g fill="#2C6E58" stroke="#184738" stroke-width="0.8">
+      <path d="M40 16 Q34 34 40 44 Q46 34 40 16 Z" />
+      <path d="M120 20 Q114 38 120 48 Q126 38 120 20 Z" />
+      <path d="M200 13 Q194 31 200 41 Q206 31 200 13 Z" />
+      <path d="M280 21 Q274 39 280 49 Q286 39 280 21 Z" />
+      <path d="M360 16 Q354 34 360 44 Q366 34 360 16 Z" />
+      <path d="M440 16 Q434 34 440 44 Q446 34 440 16 Z" />
+      <path d="M520 21 Q514 39 520 49 Q526 39 520 21 Z" />
+      <path d="M600 13 Q594 31 600 41 Q606 31 600 13 Z" />
+      <path d="M680 20 Q674 38 680 48 Q686 38 680 20 Z" />
+      <path d="M760 16 Q754 34 760 44 Q766 34 760 16 Z" />
+    </g>
+    <g>
+      <circle cx="80" cy="22" r="4.5" fill="#FFFDF8" stroke="#E2D5B5" stroke-width="0.7" />
+      <circle cx="160" cy="18" r="5" fill="#F0B342" />
+      <circle cx="240" cy="20" r="4.5" fill="#FFFDF8" stroke="#E2D5B5" stroke-width="0.7" />
+      <circle cx="320" cy="22" r="5" fill="#D9707B" />
+      <circle cx="400" cy="14" r="6" fill="#F0B342" />
+      <circle cx="480" cy="22" r="5" fill="#D9707B" />
+      <circle cx="560" cy="20" r="4.5" fill="#FFFDF8" stroke="#E2D5B5" stroke-width="0.7" />
+      <circle cx="640" cy="18" r="5" fill="#F0B342" />
+      <circle cx="720" cy="22" r="4.5" fill="#FFFDF8" stroke="#E2D5B5" stroke-width="0.7" />
+    </g>
+  </svg>`;
 }

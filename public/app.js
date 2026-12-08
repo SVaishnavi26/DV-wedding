@@ -5,7 +5,10 @@ import {
   mahalVenueSVG,
   kolamDividerSVG,
   eventIllustrationSVG,
-} from '/svg-art.js?v=4';
+  toranamHeaderSVG,
+  floralCornerSVG,
+  reachingHandsSVG,
+} from '/svg-art.js?v=8';
 
 // ==========================================================================
 // STATE
@@ -87,10 +90,13 @@ function hideFeedback(el) {
 // FLOATING PETALS (Lightweight, subtle)
 // ==========================================================================
 function flowerSVG(type) {
+  if (type === 'heart') {
+    return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 C7 20 3 13 6 8 C8.5 4 13.5 5 16 9 C18.5 5 23.5 4 26 8 C29 13 25 20 16 27 Z" fill="#F29EB1" opacity="0.72"/></svg>`;
+  }
   const styles = {
-    jasmine: { petal: '#FFFDF8', edge: '#E3D4A8', center: '#F2C94C', n: 5, rx: 5.2, ry: 9 },
-    marigold: { petal: '#F59E0B', edge: '#C2410C', center: '#92400E', n: 10, rx: 3.6, ry: 9 },
-    rose: { petal: '#D4506A', edge: '#871C2E', center: '#6E1423', n: 7, rx: 5, ry: 9 },
+    jasmine: { petal: '#FFFDFB', edge: '#EEDCE0', center: '#F2CA74', n: 5, rx: 5.2, ry: 9 },
+    marigold: { petal: '#F7D28B', edge: '#D49E48', center: '#9C7222', n: 10, rx: 3.6, ry: 9 },
+    rose: { petal: '#F3B4C0', edge: '#C9687B', center: '#B5445A', n: 7, rx: 5, ry: 9 },
   };
   const s = styles[type];
   let petals = '';
@@ -105,7 +111,7 @@ function initPetals() {
   if (!layer) return;
 
 
-  const types = ['jasmine', 'marigold', 'rose', 'jasmine', 'marigold'];
+  const types = ['heart', 'jasmine', 'heart', 'rose', 'heart', 'jasmine'];
   const count = window.innerWidth < 640 ? 16 : 30;
   layer.innerHTML = '';
 
@@ -143,6 +149,24 @@ function injectStaticArt() {
 
   const rightLamp = document.getElementById('lamp-right-slot');
   if (rightLamp) rightLamp.innerHTML = brassLampSVG('right');
+
+  const toranamSlot = document.getElementById('toranam-header-slot');
+  if (toranamSlot) toranamSlot.innerHTML = toranamHeaderSVG();
+
+  const handsSlot = document.getElementById('reaching-hands-slot');
+  if (handsSlot) handsSlot.innerHTML = reachingHandsSVG();
+
+  const fcLeft = document.getElementById('floral-corner-left');
+  if (fcLeft) fcLeft.innerHTML = floralCornerSVG();
+
+  const fcRight = document.getElementById('floral-corner-right');
+  if (fcRight) fcRight.innerHTML = floralCornerSVG();
+
+  const heroFcLeft = document.getElementById('hero-floral-left');
+  if (heroFcLeft) heroFcLeft.innerHTML = floralCornerSVG();
+
+  const heroFcRight = document.getElementById('hero-floral-right');
+  if (heroFcRight) heroFcRight.innerHTML = floralCornerSVG();
 
   const omVinayagarSlot = document.getElementById('om-vinayagar-slot');
   if (omVinayagarSlot) omVinayagarSlot.innerHTML = omVinayagarSVG();
@@ -210,7 +234,7 @@ function burstSparkles(x, y) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducedMotion) return;
 
-  const colors = ['#E7C66E', '#C99E38', '#FFF3C4', '#871C2E', '#F59E0B'];
+  const colors = ['#F4B8C4', '#B5445A', '#E7C66E', '#FFFDFB', '#8AA882'];
   for (let i = 0; i < 26; i += 1) {
     const s = document.createElement('div');
     s.className = 'spark';
@@ -276,13 +300,13 @@ function initScratchDate() {
       }
     }
 
-    ctx.fillStyle = '#4C0C17';
+    ctx.fillStyle = '#7A283A';
     ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('✨ SCRATCH HERE TO REVEAL THE DATE ✨', w / 2, h / 2 - 10);
 
-    ctx.fillStyle = '#6E1423';
+    ctx.fillStyle = '#B5445A';
     ctx.font = 'italic 14px "Cormorant Garamond", Georgia, serif';
     ctx.fillText('Swipe or drag across the gold foil', w / 2, h / 2 + 14);
   }
@@ -374,7 +398,10 @@ function renderConfig() {
   };
 
   setText('opening-blessing', cfg.openingBlessing);
-  setText('opening-couple-title', cfg.coupleTitle);
+  const titleEl = document.getElementById('opening-couple-title');
+  if (titleEl && cfg.groomName && cfg.brideName) {
+    titleEl.innerHTML = `<span>${escapeHtml(cfg.groomName)}</span><em class="script-amp">&amp;</em><span>${escapeHtml(cfg.brideName)}</span>`;
+  }
   setText('invitation-lead', cfg.invitationMessage);
   setText('groom-parents', cfg.groomParents);
   setText('bride-parents', cfg.brideParents);
@@ -406,15 +433,11 @@ function renderEvents(events) {
       return `
       <article class="timeline-item ${isFeatured ? 'featured' : ''} reveal">
         <span class="timeline-node" aria-hidden="true"></span>
-        <div class="event-card royal-card">
-          <div class="card-corner tl" aria-hidden="true"></div>
-          <div class="card-corner tr" aria-hidden="true"></div>
-          <div class="card-corner bl" aria-hidden="true"></div>
-          <div class="card-corner br" aria-hidden="true"></div>
-          <div class="event-card-inner">
+        <div class="event-card cute-white-card">
+          <div class="event-card-inner cute-event-inner">
             <div class="event-illustration">${eventIllustrationSVG(ev.id)}</div>
             <div class="event-content">
-              <span class="event-badge">${isFeatured ? 'Main Wedding Ceremony · Auspicious Muhurtham' : `Event ${index + 1}`}</span>
+              <span class="event-badge">${isFeatured ? 'Main Wedding Ceremony · Subha Muhurtham' : `Event ${index + 1}`}</span>
               <h3 class="event-title">${escapeHtml(ev.name)}</h3>
               <p class="event-subtitle">${escapeHtml(ev.subtitle)}</p>
               <div class="event-datetime">
@@ -675,8 +698,19 @@ function setSpotlightSlide(nextIdx) {
 
 function restartSpotlightAutoplay() {
   if (state.spotlightTimer) clearInterval(state.spotlightTimer);
+  const bar = document.getElementById('gallery-progress-bar');
+  if (bar) {
+    bar.classList.remove('animating');
+    void bar.offsetWidth;
+    bar.classList.add('animating');
+  }
   state.spotlightTimer = setInterval(() => {
     setSpotlightSlide(state.spotlightIndex + 1);
+    if (bar) {
+      bar.classList.remove('animating');
+      void bar.offsetWidth;
+      bar.classList.add('animating');
+    }
   }, 3800);
 }
 
@@ -928,6 +962,11 @@ function setActiveView(viewName) {
     confirmed?.classList.remove('hidden');
     renderConfirmedPage();
     window.scrollTo({ top: 0, behavior: 'auto' });
+    setTimeout(() => {
+      burstSparkles(window.innerWidth * 0.5, window.innerHeight * 0.28);
+      burstSparkles(window.innerWidth * 0.25, window.innerHeight * 0.42);
+      burstSparkles(window.innerWidth * 0.75, window.innerHeight * 0.42);
+    }, 260);
   } else if (viewName === 'admin') {
     admin?.classList.remove('hidden');
     checkAdminSession();
@@ -986,7 +1025,7 @@ function initNavigation() {
       opening?.classList.add('hidden');
       curtainLeft?.classList.add('hidden');
       curtainRight?.classList.add('hidden');
-    }, 1700);
+    }, 850);
   }
 
   openBtn?.addEventListener('click', () => triggerCurtainOpen(openBtn));
@@ -1319,6 +1358,55 @@ function initAdminPortal() {
 }
 
 // ==========================================================================
+// SCROLL-DRIVEN TIMELINE VINE + SAVE TO CALENDAR (.ICS)
+// ==========================================================================
+function initTimelineScrollProgress() {
+  const shell = document.querySelector('.timeline-shell');
+  const fill = document.getElementById('timeline-progress-fill');
+  if (!shell || !fill) return;
+
+  const updateLine = () => {
+    const rect = shell.getBoundingClientRect();
+    const viewH = window.innerHeight || 800;
+    const progress = Math.min(1, Math.max(0, (viewH * 0.65 - rect.top) / Math.max(rect.height, 1)));
+    fill.style.transform = `scaleY(${progress.toFixed(3)})`;
+  };
+
+  window.addEventListener('scroll', updateLine, { passive: true });
+  window.addEventListener('resize', updateLine);
+  updateLine();
+}
+
+function initCalendarButton() {
+  const btn = document.getElementById('save-calendar-btn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//DineshWedsVaishnavi//Wedding//EN',
+      'BEGIN:VEVENT',
+      'SUMMARY:Dinesh Weds Vaishnavi - Subha Muhurtham',
+      'DTSTART:20270225T040000Z',
+      'DTEND:20270225T053000Z',
+      'LOCATION:Aishwaryaa Mahal A/C\\, Alagar Kovil Main Rd\\, Madurai\\, Tamil Nadu 625104',
+      'DESCRIPTION:With the blessings of our families\\, join us for the wedding Muhurtham of Dinesh & Vaishnavi (9:30 AM IST).',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Dinesh_Weds_Vaishnavi_Muhurtham.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
+
+// ==========================================================================
 // BOOTSTRAP
 // ==========================================================================
 async function init() {
@@ -1330,6 +1418,8 @@ async function init() {
   initLightbox();
   initRsvpForm();
   initAdminPortal();
+  initTimelineScrollProgress();
+  initCalendarButton();
 
   try {
     await Promise.all([loadConfig(), loadPhotos()]);

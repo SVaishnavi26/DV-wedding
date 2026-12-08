@@ -15,7 +15,6 @@
     {
       "id": "haldi",
       "name": "HALDI",
-      "subtitle": "Mangala Snanam & Turmeric Blessings",
       "date": "23 February 2027",
       "time": "5:00 PM – 7:30 PM",
       "description": "An auspicious evening of sacred turmeric, fragrant sandalwood, and joyful family blessings.",
@@ -24,7 +23,6 @@
     {
       "id": "naandi",
       "name": "NAANDI",
-      "subtitle": "Ancestral Blessings & Sacred Invocations",
       "date": "24 February 2027",
       "time": "9:00 AM – 11:30 AM",
       "description": "Traditional Vedic rites seeking the divine grace of elders and ancestors before the wedding festivities.",
@@ -33,7 +31,6 @@
     {
       "id": "janavasam",
       "name": "JANAVASAM",
-      "subtitle": "The Royal Groom's Procession",
       "date": "24 February 2027",
       "time": "5:00 PM – 6:00 PM",
       "description": "A joyous ceremonial welcome accompanying the groom amidst auspicious Nadaswaram melodies.",
@@ -42,7 +39,6 @@
     {
       "id": "sangeet",
       "name": "SANGEET",
-      "subtitle": "Evening of Music, Dance & Celebration",
       "date": "24 February 2027",
       "time": "6:30 PM – 8:00 PM",
       "description": "Families and friends gather for heartfelt performances, laughter, and cherished memories.",
@@ -51,7 +47,6 @@
     {
       "id": "muhurtham",
       "name": "MUHURTHAM",
-      "subtitle": "The Sacred Wedding Ceremony",
       "date": "25 February 2027",
       "time": "9:30 AM – 11:00 AM",
       "description": "The sacred moment of Mangalya Dharanam and Sapthapadi as Dinesh and Vaishnavi unite forever.",
@@ -73,8 +68,8 @@
     "Looking forward to celebrating with you!"
   ],
   "music": {
-  "customFile": "wedding-music-1796711409935.mp3",
-  "title": "Custom Wedding Melody",
-  "audioUrl": "/uploads/audio/wedding-music-1796711409935.mp3"
-}
+    "customFile": "wedding-music-1796711409935.mp3",
+    "title": "Custom Wedding Melody",
+    "audioUrl": "/uploads/audio/wedding-music-1796711409935.mp3"
+  }
 }

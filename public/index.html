@@ -11,16 +11,16 @@
   <meta property="og:description"
     content="With the blessings of our families, we cordially invite you to celebrate our wedding on 25 February 2027 at Aishwaryaa Mahal A/C, Madurai." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#FBF5E8" />
+  <meta name="theme-color" content="#FDF8F5" />
 
   <!-- Traditional Royal Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-  href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-  rel="stylesheet" />
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=17" />
 </head>
 
 <body>
@@ -53,48 +53,23 @@
   </div>
 
   <!-- =========================================================
-       SILK TEMPLE CURTAINS + VIEW 1: OPENING VEIL
+       VIEW 1: OPENING SCREEN ("YOU'RE INVITED · TAP TO ENTER")
        ========================================================= -->
-  <div class="silk-curtain left" id="curtain-left" aria-hidden="true">
-    <div class="curtain-inner">
-      <div class="curtain-tieback">
-        <span class="cord"></span><span class="knot"></span><span class="fringe"></span>
-      </div>
-    </div>
-  </div>
-  <div class="silk-curtain right" id="curtain-right" aria-hidden="true">
-    <div class="curtain-inner">
-      <div class="curtain-tieback">
-        <span class="cord"></span><span class="knot"></span><span class="fringe"></span>
-      </div>
-    </div>
-  </div>
-
   <section id="opening-screen" class="opening-screen" aria-label="Wedding Welcome Screen">
-    <div class="op-floating-stage">
-      <p class="op-eyebrow" id="opening-blessing">With the blessings of our families</p>
+    <div id="floral-corner-left" class="floral-corner tl" aria-hidden="true"></div>
+    <div id="floral-corner-right" class="floral-corner tr" aria-hidden="true"></div>
 
-      <button id="seal-medallion-btn" class="royal-seal-medallion" type="button" aria-label="Tap royal seal to open wedding invitation">
-        <svg class="op-lotus" viewBox="0 0 120 46" fill="none" aria-hidden="true">
-          <g stroke="#6E1423" stroke-width="1.2" stroke-linejoin="round">
-            <path d="M60 6 C68 15 68 29 60 38 C52 29 52 15 60 6 Z" fill="#FFF8E1" />
-            <path d="M60 38 C48 36 37 29 33 17 C46 17 55 26 60 38 Z" fill="#FBEAC0" />
-            <path d="M60 38 C72 36 83 29 87 17 C74 17 65 26 60 38 Z" fill="#FBEAC0" />
-          </g>
-        </svg>
-        <span class="seal-mono-text">D &amp; V</span>
-      </button>
+    <div class="firefly-layer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
 
-      <h1 class="op-couple-subtitle" id="opening-couple-title">DINESH WEDS VAISHNAVI</h1>
+    <div class="tap-enter-stage" id="seal-medallion-btn">
+      <div id="reaching-hands-slot" class="reaching-hands-slot"></div>
 
-      <div class="opening-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <p class="tap-invited-heading">YOU’RE INVITED</p>
 
-      <button id="open-invitation-btn" class="btn-royal-maroon open-btn" type="button">
-        <span>OPEN INVITATION</span>
-        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
-          aria-hidden="true">
-          <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+      <button id="open-invitation-btn" class="tap-enter-btn" type="button">
+        <span>• TAP TO ENTER •</span>
       </button>
     </div>
   </section>
@@ -104,57 +79,78 @@
        ========================================================= -->
   <div id="main-invitation" class="main-invitation hidden">
     <main>
-      <!-- SECTION 4: WEDDING INVITATION WITH OM & VINAYAGAR + SCRATCH DATE -->
+      <!-- HERO SECTION (Matching Video Opening Story Screen) -->
+      <section id="hero-welcome" class="section hero-welcome-section">
+        <div id="hero-floral-left" class="floral-corner tl hero-fc" aria-hidden="true"></div>
+        <div id="hero-floral-right" class="floral-corner tr hero-fc" aria-hidden="true"></div>
+
+        <div class="container hero-welcome-inner">
+          <p class="hero-top-eyebrow" id="opening-blessing">Together With Their Families</p>
+
+          <h1 class="op-script-title hero-script-names" id="opening-couple-title">
+            <span>Dinesh</span>
+            <em class="script-amp">&amp;</em>
+            <span>Vaishnavi</span>
+          </h1>
+
+          <div class="hero-mini-heart" aria-hidden="true">💗</div>
+          <p class="hero-honour-line">
+            Request the honour of your presence at the celebration of their wedding.
+          </p>
+
+          <div class="hero-couple-portrait-wrap">
+            <img class="hero-couple-img" src="/images/couple-opening-avatar.jpg"
+              alt="Dinesh and Vaishnavi wedding illustration" />
+          </div>
+
+          <a href="#invitation" class="hero-scroll-chevron" data-scroll-target="invitation"
+            aria-label="Scroll to wedding invitation">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 4: FAMILY BLESSINGS WHITE CARD + OM & VINAYAGAR + SCRATCH DATE -->
       <section id="invitation" class="section invitation-section">
         <div class="container">
-          <div class="royal-card invitation-card reveal">
-            <div class="card-corner tl" aria-hidden="true"></div>
-            <div class="card-corner tr" aria-hidden="true"></div>
-            <div class="card-corner bl" aria-hidden="true"></div>
-            <div class="card-corner br" aria-hidden="true"></div>
-
+          <div class="cute-white-card invitation-card reveal">
             <!-- Small Om & Lord Vinayagar Emblem at Top -->
             <div id="om-vinayagar-slot" class="om-vinayagar-slot"></div>
-
-            <div class="auspicious-header">
-              <span class="sanskrit-invocation">॥ शुभ विवाह निमंत्रणम् ॥</span>
-            </div>
 
             <p class="invitation-lead" id="invitation-lead">
               With immense joy and the blessings of our elders, we cordially invite you to grace the auspicious occasion
               of the wedding of
             </p>
 
-            <div class="kolam-slot" data-kolam></div>
-
             <div class="couple-showcase">
-              <div class="parents-grid">
+              <div class="parents-grid cute-parents-stack">
                 <div class="parent-card">
-                  <h2 class="partner-name-heading">DINESH</h2>
+                  <h2 class="partner-name-heading">Dinesh</h2>
                   <span class="parent-role">With the loving blessings of</span>
                   <p class="parent-names" id="groom-parents">R Nagasubramanian &amp; N Sharmila</p>
                 </div>
 
-                <div class="parent-divider" aria-hidden="true">&amp;</div>
+                <div class="parent-divider cute-heart-sep" aria-hidden="true">💗</div>
 
                 <div class="parent-card">
-                  <h2 class="partner-name-heading">VAISHNAVI</h2>
+                  <h2 class="partner-name-heading">Vaishnavi</h2>
                   <span class="parent-role">With the loving blessings of</span>
                   <p class="parent-names" id="bride-parents">L Sridhar &amp; C Anuradha</p>
                 </div>
               </div>
             </div>
 
-            <div class="kolam-slot" data-kolam></div>
-
             <!-- Interactive Scratch-to-Reveal Wedding Date -->
             <div class="scratch-section-wrap">
               <span class="scratch-eyebrow">Save Our Auspicious Date</span>
               <div class="scratch-card-box" id="scratch-date-box">
                 <div class="scratch-underlay">
-                  <span class="scratch-revealed-tag"></span>
+                  <span class="scratch-revealed-tag">Subha Muhurtham</span>
                   <strong class="scratch-revealed-date">Thursday, 25 February 2027</strong>
-                  <span class="scratch-revealed-time">9:30 AM IST </span>
+                  <span class="scratch-revealed-time">9:30 AM IST · Madurai</span>
                 </div>
                 <canvas id="date-scratch-canvas" class="scratch-canvas"
                   aria-label="Scratch gold foil to reveal the wedding date"></canvas>
@@ -167,12 +163,11 @@
         </div>
       </section>
 
-      <!-- SECTION 5: LIVE WEDDING COUNTDOWN -->
+      <!-- SECTION 5: LIVE WEDDING COUNTDOWN ("Counting Down to Forever") -->
       <section id="countdown" class="section countdown-section">
         <div class="container">
           <div class="section-heading reveal">
-            <span class="section-eyebrow">Counting Down to the Sacred Muhurtham</span>
-            <h2 class="section-title">The Auspicious Moment</h2>
+            <h2 class="section-title cute-section-title">Counting Down to Forever</h2>
           </div>
 
           <div id="countdown-grid" class="countdown-grid reveal" aria-live="polite">
@@ -206,6 +201,19 @@
             <h3>THE DAY HAS ARRIVED!</h3>
             <p>Today, Dinesh &amp; Vaishnavi begin their forever.</p>
           </div>
+
+          <div class="calendar-cta-wrap reveal">
+            <button id="save-calendar-btn" type="button" class="btn-outline-gold btn-save-cal">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Save Muhurtham to Calendar</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -216,61 +224,60 @@
             <span class="section-eyebrow">Three Days of Tradition &amp; Joy</span>
             <h2 class="section-title">Our Wedding Celebrations</h2>
             <div class="kolam-slot" data-kolam></div>
-
           </div>
 
-          <div id="events-timeline" class="events-timeline"></div>
+          <div class="timeline-shell">
+            <div class="timeline-progress-track" aria-hidden="true">
+              <span id="timeline-progress-fill" class="timeline-progress-fill"></span>
+            </div>
+            <div id="events-timeline" class="events-timeline"></div>
+          </div>
         </div>
       </section>
 
-      <!-- SECTION 7: WEDDING VENUE (WITH MAHAL PICTURE) AND GOOGLE MAPS -->
+      <!-- SECTION 7: WEDDING VENUE AND GOOGLE MAPS -->
       <section id="venue" class="section venue-section">
         <div class="container">
           <div class="section-heading reveal">
-            <span class="section-eyebrow">Bless Us With Your Presence</span>
-            <h2 class="section-title">Join Us &amp; Celebrate</h2>
-            <div class="kolam-slot" data-kolam></div>
+            <span class="section-eyebrow">Join Us &amp; Celebrate</span>
+            <h2 class="section-title cute-section-title">The Wedding Venue</h2>
           </div>
 
-          <div class="venue-card royal-card reveal">
-            <div class="card-corner tl" aria-hidden="true"></div>
-            <div class="card-corner tr" aria-hidden="true"></div>
-            <div class="card-corner bl" aria-hidden="true"></div>
-            <div class="card-corner br" aria-hidden="true"></div>
+          <div class="cute-white-card venue-showcase-card venue-compact-card reveal">
+            <div class="venue-pin-header" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d45473" stroke-width="2">
+                <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>MADURAI · TAMIL NADU</span>
+            </div>
 
-            <div class="venue-grid">
-              <div class="venue-visual">
-                <div class="venue-mahal-frame">
-                  <img class="venue-photo" src="/images/aishwaryaa-mahal.jpg" alt="Aishwaryaa Mahal A/C, Madurai"
-                    loading="lazy" />
-                </div>
-              </div>
+            <h3 class="cute-cursive-heading venue-cursive-name" id="venue-name">Aishwaryaa Mahal</h3>
 
-              <div class="venue-details">
-                <h3 class="venue-name" id="venue-name">Aishwaryaa Mahal A/C</h3>
-                <address class="venue-address" id="venue-address">
-                  1/1180, Aishwaryaa Mahal Building,<br />
-                  CSI Church, Alagar Kovil Main Rd,<br />
-                  near RC School, opposite Kadachanendhal,<br />
-                  Madurai, Tamil Nadu 625104
-                </address>
+            <div class="venue-address-box">
+              <span class="venue-address-label">Venue Address</span>
+              <address class="venue-address cute-venue-address" id="venue-address">
+                1/1180, Aishwaryaa Mahal Building,<br />
+                CSI Church, Alagar Kovil Main Rd,<br />
+                near RC School, opposite Kadachanendhal,<br />
+                Madurai, Tamil Nadu 625104
+              </address>
+            </div>
 
-                <div class="venue-actions">
-                  <a id="venue-maps-btn" href="https://share.google/63CjVdw3Qqv08jNJc" target="_blank"
-                    rel="noopener noreferrer" class="btn-royal-maroon">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-                      aria-hidden="true">
-                      <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />
-                      <circle cx="12" cy="10" r="2.5" />
-                    </svg>
-                    <span>GET DIRECTIONS</span>
-                  </a>
+            <div class="venue-actions cute-venue-actions">
+              <a id="venue-maps-btn" href="https://share.google/63CjVdw3Qqv08jNJc" target="_blank"
+                rel="noopener noreferrer" class="btn-pink-pill">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <span>GET DIRECTIONS</span>
+              </a>
 
-                  <button id="copy-address-btn" type="button" class="btn-outline-gold">
-                    <span>Copy Address</span>
-                  </button>
-                </div>
-              </div>
+              <button id="copy-address-btn" type="button" class="btn-outline-gold">
+                <span>Copy Address</span>
+              </button>
             </div>
           </div>
         </div>
@@ -300,6 +307,9 @@
                 <div id="multi-carousel-track" class="multi-carousel-track">
                   <!-- Populated dynamically with multiple visible frames -->
                 </div>
+                <div class="gallery-progress-track" aria-hidden="true">
+                  <span id="gallery-progress-bar" class="gallery-progress-bar"></span>
+                </div>
               </div>
 
               <div class="spotlight-controls">
@@ -328,6 +338,16 @@
             <div class="card-corner bl" aria-hidden="true"></div>
             <div class="card-corner br" aria-hidden="true"></div>
 
+            <div class="rsvp-envelope-emblem" aria-hidden="true">
+              <svg viewBox="0 0 96 68" width="84" height="60" fill="none">
+                <rect x="4" y="10" width="88" height="54" rx="8" fill="#FFFDF8" stroke="#C99E38" stroke-width="2" />
+                <path class="envelope-flap" d="M6 12 L48 42 L90 12" stroke="#C99E38" stroke-width="2" fill="#F6EFDF" />
+                <circle cx="48" cy="39" r="10" fill="#B5445A" stroke="#E7C66E" stroke-width="1.5" />
+                <text x="48" y="42.5" text-anchor="middle" fill="#F7E3A1" font-family="Georgia, serif" font-size="8"
+                  font-weight="bold">D&amp;V</text>
+              </svg>
+            </div>
+
             <p class="rsvp-invite-text">
               Your gracious presence will make our celebration complete. Please let us know your attendance details on
               our RSVP page.
@@ -343,16 +363,16 @@
         </div>
       </section>
 
-      <!-- SECTION 10: CLOSING SECTION -->
-      <footer id="closing" class="closing-section">
+      <!-- SECTION 10: DEEP PLUM "THANK YOU" CLOSING SECTION -->
+      <footer id="closing" class="closing-section cute-thankyou-footer">
         <div class="container">
           <div class="closing-card reveal">
-            <div class="kolam-slot" data-kolam></div>
+            <h2 class="thankyou-script-heading">Thank You</h2>
             <p class="closing-quote">
               “Your presence is the greatest gift, and your blessings are our greatest treasure.”
             </p>
             <p class="closing-sub">Looking forward to celebrating with you!</p>
-            <div class="closing-signature">Dinesh &amp; Vaishnavi</div>
+            <div class="closing-signature thankyou-couple-script">Dinesh &amp; Vaishnavi</div>
             <p class="closing-date">25 February 2027 · Aishwaryaa Mahal A/C, Madurai</p>
 
             <div class="footer-admin-bar">
@@ -471,7 +491,7 @@
 
         <div class="confirmed-seal" aria-hidden="true">
           <svg viewBox="0 0 80 80" width="68" height="68" fill="none">
-            <circle cx="40" cy="40" r="36" fill="#6E1423" stroke="#D4AF37" stroke-width="2.5" />
+            <circle cx="40" cy="40" r="36" fill="#B5445A" stroke="#D4AF37" stroke-width="2.5" />
             <path d="M25 41l10 10 20-22" stroke="#F7E3A1" stroke-width="3.5" stroke-linecap="round"
               stroke-linejoin="round" />
           </svg>
@@ -670,7 +690,7 @@
     <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next image">›</button>
   </div>
 
-  <script type="module" src="/app.js?v=5"></script>
+  <script type="module" src="/app.js?v=9"></script>
 </body>
 
 </html>
