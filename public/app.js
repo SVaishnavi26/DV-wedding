@@ -358,7 +358,7 @@ function initScratchDate() {
 // CONFIG HYDRATION & RENDERING
 // ==========================================================================
 async function loadConfig() {
-  const res = await fetch('/api/config', { cache: 'no-store' });
+  const res = await fetch('/wedding-config.json', { cache: 'no-store' });
   if (!res.ok) throw new Error('Failed to load wedding configuration');
   state.config = await res.json();
   renderConfig();
@@ -561,7 +561,7 @@ function initMusicControls() {
 // ==========================================================================
 async function loadPhotos() {
   try {
-    const res = await fetch('/api/photos', { cache: 'no-store' });
+    const res = await fetch('/photos.json', { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
     state.photos = Array.isArray(data.photos) ? data.photos : [];

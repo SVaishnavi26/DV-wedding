@@ -1,0 +1,79 @@
+{
+  "coupleTitle": "DINESH WEDS VAISHNAVI",
+  "groomName": "Dinesh",
+  "brideName": "Vaishnavi",
+  "groomParents": "Nagasubramanian R & N Sharmila",
+  "brideParents": "L Sridhar & C Anuradha",
+  "openingBlessing": "With the blessings of our families",
+  "openingTagline": "Two hearts, one beautiful journey, a lifetime of togetherness.",
+  "openingInviteLine": "Together with our families, we invite you to celebrate our wedding.",
+  "invitationMessage": "With immense joy and the blessings of our elders, we cordially invite you to grace the auspicious occasion of the wedding of",
+  "weddingDateISO": "2027-02-25T09:30:00+05:30",
+  "weddingDateDisplay": "25 February 2027",
+  "muhurthamTimeDisplay": "9:30 AM IST",
+  "events": [
+    {
+      "id": "haldi",
+      "name": "HALDI",
+      "subtitle": "Mangala Snanam & Turmeric Blessings",
+      "date": "23 February 2027",
+      "time": "5:00 PM – 7:30 PM",
+      "description": "An auspicious evening of sacred turmeric, fragrant sandalwood, and joyful family blessings.",
+      "featured": false
+    },
+    {
+      "id": "naandi",
+      "name": "NAANDI",
+      "subtitle": "Ancestral Blessings & Sacred Invocations",
+      "date": "24 February 2027",
+      "time": "9:00 AM – 11:30 AM",
+      "description": "Traditional Vedic rites seeking the divine grace of elders and ancestors before the wedding festivities.",
+      "featured": false
+    },
+    {
+      "id": "janavasam",
+      "name": "JANAVASAM",
+      "subtitle": "The Royal Groom's Procession",
+      "date": "24 February 2027",
+      "time": "5:00 PM – 6:00 PM",
+      "description": "A joyous ceremonial welcome accompanying the groom amidst auspicious Nadaswaram melodies.",
+      "featured": false
+    },
+    {
+      "id": "sangeet",
+      "name": "SANGEET",
+      "subtitle": "Evening of Music, Dance & Celebration",
+      "date": "24 February 2027",
+      "time": "6:30 PM – 8:00 PM",
+      "description": "Families and friends gather for heartfelt performances, laughter, and cherished memories.",
+      "featured": false
+    },
+    {
+      "id": "muhurtham",
+      "name": "MUHURTHAM",
+      "subtitle": "The Sacred Wedding Ceremony",
+      "date": "25 February 2027",
+      "time": "9:30 AM – 11:00 AM",
+      "description": "The sacred moment of Mangalya Dharanam and Sapthapadi as Dinesh and Vaishnavi unite forever.",
+      "featured": true
+    }
+  ],
+  "venue": {
+    "name": "Aishwaryaa Mahal A/C",
+    "addressLines": [
+      "1/1180, Aishwaryaa Mahal Building,",
+      "CSI Church, Alagar Kovil Main Rd,",
+      "near RC School, opposite Kadachanendhal,",
+      "Madurai, Tamil Nadu 625104"
+    ],
+    "mapsUrl": "https://share.google/63CjVdw3Qqv08jNJc"
+  },
+  "closingLines": [
+    "Your presence is the greatest gift, and your blessings are our greatest treasure.",
+    "Looking forward to celebrating with you!"
+  ],
+  "music": {
+    "customFile": "wedding-music-1796711409935.mp3",
+    "title": "classical"
+  }
+}
