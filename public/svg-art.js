@@ -605,7 +605,7 @@ export function promenadeSkySVG(isNight = false) {
 }
 
 export function autoRickshawSVG(idSuffix = 'hero') {
-  // Cream-Ivory & Royal Crimson Marigold-Decorated Vintage Wedding Car (distinct from Chennai auto)
+  // Cream-Ivory & Royal Crimson Marigold-Decorated Vintage Wedding Car
   return `
   <svg class="auto-svg" viewBox="0 0 340 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <ellipse cx="170" cy="172" rx="138" ry="11" fill="#1b1410" opacity="0.28" />
@@ -646,121 +646,16 @@ export function autoRickshawSVG(idSuffix = 'hero') {
   </svg>`;
 }
 
-function moodFaceSVGs(isBride = false, isGroom = false) {
-  // Tailored after Dinesh & Vaishnavi's actual photo & illustrated portrait:
-  // Vaishnavi: oval face, dark curved brows, round dark bindi, tiny gold left-nostril stud, warm lips
-  // Dinesh: warm skin, translucent-grey rounded-square eyeglasses, neat dark connected beard + moustache
-  const glasses = isGroom
-    ? `<g>
-         <rect x="24" y="38" width="21" height="15" rx="4.5" fill="rgba(255,255,255,0.22)" stroke="#8c837c" stroke-width="2.6" />
-         <rect x="55" y="38" width="21" height="15" rx="4.5" fill="rgba(255,255,255,0.22)" stroke="#8c837c" stroke-width="2.6" />
-         <line x1="45" y1="44" x2="55" y2="44" stroke="#8c837c" stroke-width="2.5" />
-         <line x1="28" y1="42" x2="34" y2="42" stroke="#ffffff" stroke-width="1.4" opacity="0.65" stroke-linecap="round" />
-         <line x1="59" y1="42" x2="65" y2="42" stroke="#ffffff" stroke-width="1.4" opacity="0.65" stroke-linecap="round" />
-       </g>`
-    : '';
-  const beard = isGroom
-    ? `<path d="M22 54 Q23 78 50 84 Q77 78 78 54 C76 62 70 67 63 67 C58 67 54 63 50 63 C46 63 42 67 37 67 C30 67 24 62 22 54 Z" fill="#221916" opacity="0.92" />
-       <path d="M36 61 Q50 56 64 61 Q58 63 50 62 Q42 63 36 61 Z" fill="#1e1513" />`
-    : '';
-  const brideDetails = isBride
-    ? `<circle cx="50" cy="31" r="2.7" fill="#5e1722" />
-       <circle cx="43.5" cy="54" r="1.25" fill="#f7df8e" stroke="#b37c24" stroke-width="0.4" />
-       <path d="M47 52 Q50 55 53 52" stroke="#b57858" stroke-width="1.5" stroke-linecap="round" fill="none" />`
-    : `<path d="M47 53 Q50 56 53 53" stroke="#a66845" stroke-width="1.5" stroke-linecap="round" fill="none" />`;
-
-  // Mood 0: Natural Warm Smile matching real photo
-  const m0 = `
-  <svg data-m="0" class="on" viewBox="0 0 100 100" aria-hidden="true">
-    ${beard}${brideDetails}
-    <path d="M27 36 Q35 31 44 35" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-    <path d="M56 35 Q65 31 73 36" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-    <ellipse cx="35.5" cy="45" rx="4.2" ry="3.4" fill="#ffffff" />
-    <ellipse cx="64.5" cy="45" rx="4.2" ry="3.4" fill="#ffffff" />
-    <circle cx="35.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="36.6" cy="43.8" r="1.1" fill="#ffffff" />
-    <circle cx="64.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="65.6" cy="43.8" r="1.1" fill="#ffffff" />
-    <ellipse cx="26" cy="55" rx="5" ry="2.6" fill="#d97b74" opacity="0.34" />
-    <ellipse cx="74" cy="55" rx="5" ry="2.6" fill="#d97b74" opacity="0.34" />
-    ${glasses}
-    <path d="M40 65 Q50 71 60 65" stroke="${isGroom ? '#e6c0b0' : '#8f303e'}" stroke-width="2.6" stroke-linecap="round" fill="none" />
-  </svg>`;
-
-  // Mood 1: Groom cheeky beaming grin, Bride playfully rolling eyebrows
-  const m1 = isBride
-    ? `<svg data-m="1" viewBox="0 0 100 100" aria-hidden="true">
-        ${brideDetails}
-        <path d="M27 33 Q35 35 44 37" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <path d="M73 33 Q65 35 56 37" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <ellipse cx="35.5" cy="45" rx="4.2" ry="3.3" fill="#ffffff" />
-        <ellipse cx="64.5" cy="45" rx="4.2" ry="3.3" fill="#ffffff" />
-        <circle cx="36.5" cy="45" r="2.8" fill="#1b1411" />
-        <circle cx="65.5" cy="45" r="2.8" fill="#1b1411" />
-        <ellipse cx="26" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.4" />
-        <ellipse cx="74" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.4" />
-        <path d="M42 66 Q50 63 58 66" stroke="#8f303e" stroke-width="2.6" stroke-linecap="round" fill="none" />
-      </svg>`
-    : `<svg data-m="1" viewBox="0 0 100 100" aria-hidden="true">
-        ${beard}${brideDetails}
-        <path d="M27 33 Q35 28 44 33" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <path d="M56 33 Q65 28 73 33" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <ellipse cx="35.5" cy="45" rx="4.2" ry="3.5" fill="#ffffff" />
-        <ellipse cx="64.5" cy="45" rx="4.2" ry="3.5" fill="#ffffff" />
-        <circle cx="35.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="36.6" cy="43.8" r="1.1" fill="#ffffff" />
-        <circle cx="64.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="65.6" cy="43.8" r="1.1" fill="#ffffff" />
-        ${glasses}
-        <path d="M39 64 Q50 74 61 64 Z" fill="#ffffff" stroke="#8c5446" stroke-width="1.6" />
-      </svg>`;
-
-  // Mood 2: Bride happy wink, Groom thrilled blush
-  const m2 = isBride
-    ? `<svg data-m="2" viewBox="0 0 100 100" aria-hidden="true">
-        ${brideDetails}
-        <path d="M27 34 Q35 29 44 34" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <path d="M56 34 Q65 30 73 34" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <path d="M30 46 Q35.5 40 41 46" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <ellipse cx="64.5" cy="45" rx="4.2" ry="3.4" fill="#ffffff" />
-        <circle cx="64.5" cy="45" r="2.8" fill="#1b1411" /><circle cx="65.6" cy="43.8" r="1.1" fill="#ffffff" />
-        <ellipse cx="26" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.42" />
-        <ellipse cx="74" cy="55" rx="5.5" ry="3" fill="#e2553a" opacity="0.42" />
-        <path d="M39 64 Q50 72 61 64" stroke="#8f303e" stroke-width="2.6" stroke-linecap="round" fill="none" />
-      </svg>`
-    : `<svg data-m="2" viewBox="0 0 100 100" aria-hidden="true">
-        ${beard}${brideDetails}
-        <path d="M27 36 Q35 32 44 35" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <path d="M56 35 Q65 32 73 36" stroke="#1e1613" stroke-width="2.6" stroke-linecap="round" fill="none" />
-        <circle cx="35.5" cy="45" r="3" fill="#1b1411" />
-        <circle cx="64.5" cy="45" r="3" fill="#1b1411" />
-        ${glasses}
-        <path d="M41 65 Q50 71 59 65" stroke="#f0d5c8" stroke-width="2.5" stroke-linecap="round" fill="none" />
-      </svg>`;
-
-  // Mood 3: Pure Joy / Happy squinting smile!
-  const m3 = `
-  <svg data-m="3" viewBox="0 0 100 100" aria-hidden="true">
-    ${beard}${brideDetails}
-    <path d="M27 34 Q35 29 44 34" stroke="#1e1613" stroke-width="2.5" stroke-linecap="round" fill="none" />
-    <path d="M56 34 Q65 29 73 34" stroke="#1e1613" stroke-width="2.5" stroke-linecap="round" fill="none" />
-    <path d="M30 46 Q35.5 39 41 46" stroke="#1e1613" stroke-width="2.8" stroke-linecap="round" fill="none" />
-    <path d="M59 46 Q64.5 39 70 46" stroke="#1e1613" stroke-width="2.8" stroke-linecap="round" fill="none" />
-    <ellipse cx="25" cy="55" rx="6" ry="3.2" fill="#e2553a" opacity="0.46" />
-    <ellipse cx="75" cy="55" rx="6" ry="3.2" fill="#e2553a" opacity="0.46" />
-    ${glasses}
-    <path d="M39 63 Q50 74 61 63 Z" fill="#ffffff" stroke="#8f303e" stroke-width="1.8" />
-  </svg>`;
-
-  return m0 + m1 + m2 + m3;
-}
-
 export function promenadeCoupleSVG({ isFinale = false } = {}) {
-  // Custom hand-painted storybook character cutouts matching Vaishnavi & Dinesh
+  // Custom hand-painted storybook Indo-Western cutouts matching Vaishnavi & Dinesh
   return `
   <div class="who g" aria-hidden="true">
-    <img class="body" src="/images/couple-bride.png?v=2" alt="Vaishnavi" />
+    <img class="body" src="/images/couple-bride.png?v=3" alt="Vaishnavi" />
     ${isFinale ? '' : '<i class="cue" id="cueG" aria-hidden="true"></i>'}
   </div>
 
   <div class="who b" aria-hidden="true">
-    <img class="body" src="/images/couple-groom.png?v=2" alt="Dinesh" />
+    <img class="body" src="/images/couple-groom.png?v=3" alt="Dinesh" />
     ${isFinale ? '' : '<i class="cue" id="cueB" aria-hidden="true"></i>'}
   </div>
   ${isFinale ? '' : '<div class="hearts" aria-hidden="true"><i>&#9829;</i><i>&#9829;</i><i>&#9829;</i></div>'}

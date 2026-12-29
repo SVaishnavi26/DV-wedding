@@ -5,7 +5,7 @@ import {
   promenadeSkySVG,
   promenadeCoupleSVG,
   autoRickshawSVG,
-} from '/svg-art.js?v=12';
+} from '/svg-art.js?v=26';
 
 // ==========================================================================
 // STATE
@@ -92,12 +92,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // ==========================================================================
 function flowerSVG(type) {
   if (type === 'heart') {
-    return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 C7 20 3 13 6 8 C8.5 4 13.5 5 16 9 C18.5 5 23.5 4 26 8 C29 13 25 20 16 27 Z" fill="#E2553A" opacity="0.6"/></svg>`;
+    return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 C7 20 3 13 6 8 C8.5 4 13.5 5 16 9 C18.5 5 23.5 4 26 8 C29 13 25 20 16 27 Z" fill="#D4A3B3" opacity="0.5"/></svg>`;
   }
   const styles = {
-    jasmine: { petal: '#FFFDFB', edge: '#EEDCE0', center: '#F2CA74', n: 5, rx: 5.2, ry: 9 },
-    marigold: { petal: '#F7D28B', edge: '#D49E48', center: '#E2553A', n: 8, rx: 4, ry: 8.5 },
-    coral: { petal: '#F39A5B', edge: '#E2553A', center: '#FFFDF8', n: 6, rx: 4.8, ry: 8.8 },
+    jasmine: { petal: '#FFFDFB', edge: '#EDDDE2', center: '#EAD6B5', n: 5, rx: 5.2, ry: 9 },
+    marigold: { petal: '#F8EAD4', edge: '#D9C09C', center: '#C998A6', n: 8, rx: 4, ry: 8.5 },
+    coral: { petal: '#F4D7DE', edge: '#D9B1BC', center: '#FFFDFB', n: 6, rx: 4.8, ry: 8.8 },
   };
   const s = styles[type] || styles.jasmine;
   let petals = '';
@@ -132,11 +132,11 @@ function initPetals() {
   const heroPetals = document.getElementById('hero-petals');
   if (heroPetals) {
     heroPetals.innerHTML = '';
-    for (let i = 0; i < 14; i += 1) {
+    for (let i = 0; i < 12; i += 1) {
       const p = document.createElement('i');
-      p.style.left = `${(i / 14) * 100 + Math.random() * 6}%`;
-      p.style.animationDuration = `${6 + Math.random() * 5}s`;
-      p.style.animationDelay = `${-Math.random() * 7}s`;
+      p.style.left = `${(i / 12) * 100 + Math.random() * 5}%`;
+      p.style.animationDuration = `${16 + Math.random() * 10}s`;
+      p.style.animationDelay = `${-Math.random() * 18}s`;
       heroPetals.appendChild(p);
     }
   }
@@ -147,7 +147,7 @@ function burstSparkles(x, y) {
   if (!layer) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const colors = ['#E2553A', '#F39A5B', '#1B8A8C', '#FFFDF8', '#E7C66E'];
+  const colors = ['#E6B6C2', '#F5DFC2', '#9DB3A7', '#FFFDF9', '#D9B8C9'];
   for (let i = 0; i < 24; i += 1) {
     const s = document.createElement('div');
     s.className = 'spark';
@@ -239,16 +239,6 @@ function initPromenadeIntro() {
 
   const setMood = (n) => {
     couple.dataset.mood = String(n);
-    couple.querySelectorAll('.mood').forEach((box) => {
-      const prev = box.querySelector('svg.on');
-      const next = box.querySelector(`svg[data-m="${n}"]`);
-      if (prev && prev !== next) {
-        prev.classList.remove('on');
-        prev.classList.add('was');
-      }
-      if (next) next.classList.add('on');
-      setTimeout(() => box.querySelectorAll('svg.was').forEach((s) => s.classList.remove('was')), 420);
-    });
   };
 
   const setCue = (id, text, huff = false) => {
@@ -283,93 +273,135 @@ function initPromenadeIntro() {
   };
 
   const startMusicOnGesture = () => {
-    const audio = document.getElementById('bg-audio');
-    if (audio && audio.paused) {
-      audio.play().catch(() => {});
-    }
+    playWeddingMusic({ onlyIfPaused: true, showTip: false });
   };
 
-  async function runIntro() {
-    if (state.introRunning) return;
-    state.introRunning = true;
-    const runId = ++state.introRunId;
-    const alive = () => runId === state.introRunId;
+  let timers = [];
+  let stageState = 'idle';
+  const scheduleAt = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const clearTimers = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+  };
 
+  const wordReveal = (sentence, instant = false) => {
+    if (!typedEl) return;
+    typedEl.textContent = '';
+    sentence.split(/\s+/).forEach((word, i) => {
+      const span = document.createElement('span');
+      span.textContent = word;
+      typedEl.appendChild(span);
+      typedEl.appendChild(document.createTextNode(' '));
+      if (instant) {
+        span.className = 'on';
+      } else {
+        scheduleAt(550 + i * 230, () => span.classList.add('on'));
+      }
+    });
+  };
+
+  const unlockHero = () => {
+    if (scrollHint) scrollHint.hidden = false;
+    if (replayBtn) replayBtn.hidden = false;
+    stageState = 'done';
+    state.introRunning = false;
+  };
+
+  const endIntro = () => {
+    clearTimers();
+    setMood(3);
+    setCue('cueG', '');
+    setCue('cueB', '');
+    setHeroState('s-gone', 's-leave', 's-done', 's-text');
+    wordReveal('are getting married', true);
+    unlockHero();
+  };
+
+  function playIntro() {
+    if (stageState === 'playing') {
+      endIntro();
+      return;
+    }
+    if (stageState !== 'idle') return;
+    stageState = 'playing';
+    state.introRunning = true;
     startMusicOnGesture();
     if (scrollHint) scrollHint.hidden = true;
     if (replayBtn) replayBtn.hidden = true;
     if (typedEl) typedEl.textContent = '';
 
     setHeroState('s-play');
-    setMood(1);
-    flipPair('SHE SAID', 'sm accent', 'YES!', '');
-    setCue('cueG', 'hehe!');
-    setCue('cueB', 'finally!', true);
-    await wait(1450);
-    if (!alive()) return;
 
-    setMood(2);
-    flipPair('NO', '', 'RETURNS!', 'accent');
-    setCue('cueG', 'mine now!');
-    setCue('cueB', 'deal!');
-    await wait(1450);
-    if (!alive()) return;
+    // Exact 4-beat placard choreography mirroring reference timing
+    // Beat 1: Groom (Right) "hehe!", Bride (Left) "hmph!"
+    scheduleAt(0, () => {
+      flipPair('SAVE', 'accent', 'ME!', '');
+      scheduleAt(250, () => {
+        setMood(1);
+        setCue('cueG', 'hmph!', true);
+        setCue('cueB', 'hehe!');
+      });
+    });
 
-    setMood(3);
-    setCue('cueG', '');
-    setCue('cueB', '');
-    flipPair('SAVE THE', 'sm', 'DATE!', 'accent');
-    await wait(1400);
-    if (!alive()) return;
+    // Beat 2: Bride (Left) "hehe!", Groom (Right) "hmph!"
+    scheduleAt(1750, () => {
+      flipPair('NO', '', 'ESCAPE!', 'accent');
+      scheduleAt(250, () => {
+        setMood(2);
+        setCue('cueG', 'hehe!');
+        setCue('cueB', 'hmph!', true);
+      });
+    });
 
-    flipPair('25 FEB', 'sm accent', '2027', '');
-    await wait(1200);
-    if (!alive()) return;
+    // Beat 3: Both beam "SAVE THE DATE" + hearts
+    scheduleAt(3500, () => {
+      flipPair('SAVE', '', 'THE DATE', 'accent');
+      scheduleAt(250, () => {
+        setMood(3);
+        setCue('cueG', '');
+        setCue('cueB', '');
+      });
+    });
 
-    // Vintage wedding car pulls up & honks
-    setHeroState('s-arrive');
-    await wait(1250);
-    if (!alive()) return;
+    // Beat 4: "25 FEB" / "2027"
+    scheduleAt(5000, () => {
+      flipPair('25 FEB', 'sm accent', '2027', '');
+    });
 
-    setHeroState('s-arrive', 's-honk');
-    playAutoHonk();
-    await wait(700);
-    if (!alive()) return;
+    // Beat 5: Wedding vehicle arrives while camera stays pushed in
+    scheduleAt(6300, () => {
+      setHeroState('s-play', 's-arrive');
+    });
 
-    // Couple hops inside car
-    setHeroState('s-arrive', 's-hop');
-    await wait(760);
-    if (!alive()) return;
+    // Beat 6: Honk ("pom pom!")
+    scheduleAt(7650, () => {
+      setHeroState('s-play', 's-arrive', 's-honk');
+      playAutoHonk();
+    });
 
-    setHeroState('s-arrive', 's-gone');
-    await wait(180);
-    if (!alive()) return;
+    // Beat 7: Couple hops smoothly into vehicle
+    scheduleAt(8200, () => {
+      setHeroState('s-play', 's-arrive', 's-hop');
+    });
 
-    // Wedding car zooms out leaving puffs
-    setHeroState('s-leave', 's-gone');
-    await wait(620);
-    if (!alive()) return;
+    // Beat 8: Vehicle drives off leaving puffs
+    scheduleAt(8850, () => {
+      setHeroState('s-gone', 's-leave');
+    });
 
-    // Reveal Save the Date + Names + typed line
-    setHeroState('s-leave', 's-gone', 's-text');
-    const lineText = 'are tying the knot';
-    for (let i = 0; i <= lineText.length; i += 1) {
-      if (!alive()) return;
-      if (typedEl) typedEl.textContent = lineText.slice(0, i);
-      await wait(55);
-    }
+    // Beat 9: Sunset reveal + word-by-word sky fade
+    scheduleAt(9500, () => {
+      setHeroState('s-gone', 's-leave', 's-text');
+      wordReveal('are getting married', false);
+    });
 
-    await wait(350);
-    if (!alive()) return;
-
-    if (scrollHint) scrollHint.hidden = false;
-    if (replayBtn) replayBtn.hidden = false;
-    state.introRunning = false;
+    scheduleAt(11100, unlockHero);
   }
 
   function resetIntro() {
-    state.introRunId += 1;
+    clearTimers();
     state.introRunning = false;
+    stageState = 'idle';
     setHeroState('s-idle');
     setMood(0);
     setCue('cueG', '');
@@ -387,23 +419,20 @@ function initPromenadeIntro() {
     if (replayBtn) replayBtn.hidden = true;
   }
 
-  const handleStartTap = () => {
-    if (hero.classList.contains('s-idle') && !state.introRunning) {
-      runIntro();
-    }
-  };
-
-  signL.addEventListener('click', handleStartTap);
-  signR.addEventListener('click', handleStartTap);
-  tapHint?.addEventListener('click', handleStartTap);
+  // Click anywhere on hero stage to play (or tap again to skip cleanly to end)
+  hero.addEventListener('click', (e) => {
+    if (e.target.closest('#replay') || e.target.closest('#scrollHint')) return;
+    playIntro();
+  });
 
   scrollHint?.addEventListener('click', () => {
     document.getElementById('invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  replayBtn?.addEventListener('click', () => {
+  replayBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     resetIntro();
-    setTimeout(runIntro, 180);
+    setTimeout(playIntro, 80);
   });
 }
 
@@ -607,8 +636,10 @@ function renderConfig() {
   if (titleEl && cfg.groomName && cfg.brideName) {
     titleEl.innerHTML = `${escapeHtml(cfg.groomName)} <em>&amp;</em> ${escapeHtml(cfg.brideName)}`;
   }
-  setText('groom-display-name', cfg.groomName);
-  setText('bride-display-name', cfg.brideName);
+  const gName = String(cfg.groomName || 'Dinesh').trim();
+  const bName = String(cfg.brideName || 'Vaishnavi').trim();
+  setText('groom-display-name', gName.startsWith('N ') ? gName : `N ${gName}`);
+  setText('bride-display-name', bName.startsWith('S ') ? bName : `S ${bName}`);
   setText('invitation-lead', cfg.invitationMessage);
   setText('groom-parents', cfg.groomParents);
   setText('bride-parents', cfg.brideParents);
@@ -627,6 +658,9 @@ function renderConfig() {
 
   renderEvents(cfg.events || []);
   syncMusicSource(cfg.music);
+  if (cfg.music?.title) {
+    setText('credits-music-label', `Music: ${cfg.music.title}`);
+  }
   startCountdown(cfg.weddingDateISO || '2027-02-25T09:30:00+05:30');
 }
 
@@ -706,19 +740,213 @@ function startCountdown(targetISO) {
 }
 
 // ==========================================================================
-// BACKGROUND MUSIC CONTROLLER (No Forced Autoplay)
+// BACKGROUND MUSIC CONTROLLER (No Forced Autoplay; Supports YouTube + Audio)
 // ==========================================================================
+const musicCtrl = {
+  youtubeVideoId: null,
+  ytPlayer: null,
+  ytReady: false,
+  ytFailed: false,
+  ytApiPromise: null,
+  pendingPlay: false,
+};
+
+function extractYouTubeId(music) {
+  if (!music || music.isCustom) return null;
+  if (music.youtubeVideoId && /^[A-Za-z0-9_-]{11}$/.test(music.youtubeVideoId)) {
+    return music.youtubeVideoId;
+  }
+  const url = String(music.youtubeUrl || '').trim();
+  if (!url) return null;
+  const match = url.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+
+function loadYouTubeIframeAPI() {
+  if (window.YT && typeof window.YT.Player === 'function') {
+    return Promise.resolve(window.YT);
+  }
+  if (musicCtrl.ytApiPromise) return musicCtrl.ytApiPromise;
+
+  musicCtrl.ytApiPromise = new Promise((resolve, reject) => {
+    const prevReady = window.onYouTubeIframeAPIReady;
+    const timeoutId = setTimeout(() => reject(new Error('YouTube API timeout')), 8000);
+    window.onYouTubeIframeAPIReady = () => {
+      clearTimeout(timeoutId);
+      if (typeof prevReady === 'function') {
+        try { prevReady(); } catch { /* ignore */ }
+      }
+      resolve(window.YT);
+    };
+    const existing = document.querySelector('script[src*="youtube.com/iframe_api"]');
+    if (!existing) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      tag.onerror = () => {
+        clearTimeout(timeoutId);
+        reject(new Error('YouTube API failed to load'));
+      };
+      document.head.appendChild(tag);
+    }
+  });
+  return musicCtrl.ytApiPromise;
+}
+
+function fallbackToLocalAudio(playNow = false) {
+  musicCtrl.ytFailed = true;
+  musicCtrl.ytReady = false;
+  if (musicCtrl.ytPlayer && typeof musicCtrl.ytPlayer.destroy === 'function') {
+    try { musicCtrl.ytPlayer.destroy(); } catch { /* ignore */ }
+    musicCtrl.ytPlayer = null;
+  }
+  const slot = document.getElementById('yt-music-slot');
+  if (slot) slot.innerHTML = '';
+  if (playNow) {
+    const audio = document.getElementById('bg-audio');
+    audio?.play().catch(() => updateMusicUI(false));
+  }
+}
+
+async function initYouTubePlayer(videoId) {
+  const slot = document.getElementById('yt-music-slot');
+  if (!slot || !videoId) return;
+
+  try {
+    const YT = await loadYouTubeIframeAPI();
+    if (musicCtrl.youtubeVideoId !== videoId) return;
+
+    if (musicCtrl.ytPlayer && typeof musicCtrl.ytPlayer.loadVideoById === 'function') {
+      musicCtrl.ytPlayer.cueVideoById(videoId);
+      return;
+    }
+
+    slot.innerHTML = '<div id="yt-music-frame"></div>';
+    musicCtrl.ytReady = false;
+    musicCtrl.ytPlayer = new YT.Player('yt-music-frame', {
+      height: '1',
+      width: '1',
+      videoId,
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        loop: 1,
+        playlist: videoId,
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1,
+      },
+      events: {
+        onReady: (e) => {
+          musicCtrl.ytReady = true;
+          try { e.target.setVolume(65); } catch { /* ignore */ }
+          if (musicCtrl.pendingPlay) {
+            musicCtrl.pendingPlay = false;
+            try { e.target.playVideo(); } catch { fallbackToLocalAudio(true); }
+          }
+        },
+        onStateChange: (e) => {
+          // 1 = PLAYING, 3 = BUFFERING, 2 = PAUSED, 0 = ENDED
+          if (e.data === 1 || e.data === 3) {
+            updateMusicUI(true);
+          } else if (e.data === 2) {
+            updateMusicUI(false);
+          } else if (e.data === 0) {
+            try { e.target.playVideo(); } catch { /* ignore */ }
+          }
+        },
+        onError: () => {
+          const shouldResume = musicCtrl.pendingPlay || state.isPlayingMusic;
+          musicCtrl.pendingPlay = false;
+          fallbackToLocalAudio(shouldResume);
+        },
+      },
+    });
+  } catch {
+    const shouldResume = musicCtrl.pendingPlay || state.isPlayingMusic;
+    musicCtrl.pendingPlay = false;
+    fallbackToLocalAudio(shouldResume);
+  }
+}
+
+function getMusicTitle() {
+  return state.config?.music?.title || 'Vaa Kannamma BGM (Tamil Wedding Music)';
+}
+
+function isUsingYouTubeMusic() {
+  return Boolean(musicCtrl.youtubeVideoId && !musicCtrl.ytFailed);
+}
+
+async function playWeddingMusic({ onlyIfPaused = false, showTip = true } = {}) {
+  if (onlyIfPaused && (state.isPlayingMusic || musicCtrl.pendingPlay)) return;
+  const audio = document.getElementById('bg-audio');
+  const title = getMusicTitle();
+
+  if (isUsingYouTubeMusic()) {
+    if (audio && !audio.paused) audio.pause();
+    if (musicCtrl.ytReady && musicCtrl.ytPlayer && typeof musicCtrl.ytPlayer.playVideo === 'function') {
+      try {
+        musicCtrl.ytPlayer.playVideo();
+        updateMusicUI(true);
+        if (showTip) showMusicTooltip(`Playing: ${title}`);
+        return;
+      } catch {
+        fallbackToLocalAudio(true);
+      }
+    } else {
+      musicCtrl.pendingPlay = true;
+      updateMusicUI(true);
+      if (showTip) showMusicTooltip(`Playing: ${title}`);
+      if (!musicCtrl.ytPlayer) initYouTubePlayer(musicCtrl.youtubeVideoId);
+      return;
+    }
+  }
+
+  if (!audio) return;
+  try {
+    await audio.play();
+    if (showTip) showMusicTooltip(`Playing: ${title}`);
+  } catch {
+    updateMusicUI(false);
+    if (showTip) showMusicTooltip('Tap again to enable sound.');
+  }
+}
+
+function pauseWeddingMusic({ showTip = true } = {}) {
+  musicCtrl.pendingPlay = false;
+  if (musicCtrl.ytPlayer && typeof musicCtrl.ytPlayer.pauseVideo === 'function') {
+    try { musicCtrl.ytPlayer.pauseVideo(); } catch { /* ignore */ }
+  }
+  const audio = document.getElementById('bg-audio');
+  if (audio && !audio.paused) audio.pause();
+  updateMusicUI(false);
+  if (showTip) showMusicTooltip('Music paused');
+}
+
 function syncMusicSource(music) {
   const audio = document.getElementById('bg-audio');
-  if (!audio || !music?.audioUrl) return;
-  const currentSrc = audio.getAttribute('src');
-  if (currentSrc !== music.audioUrl) {
-    const wasPlaying = !audio.paused;
-    audio.setAttribute('src', music.audioUrl);
-    audio.load();
-    if (wasPlaying) {
-      audio.play().catch(() => updateMusicUI(false));
+  const ytId = extractYouTubeId(music);
+  musicCtrl.youtubeVideoId = ytId;
+  musicCtrl.ytFailed = false;
+
+  if (audio && music?.audioUrl) {
+    const currentSrc = audio.getAttribute('src');
+    if (currentSrc !== music.audioUrl) {
+      const wasAudioPlaying = !audio.paused;
+      audio.setAttribute('src', music.audioUrl);
+      audio.load();
+      if (wasAudioPlaying && !ytId) {
+        audio.play().catch(() => updateMusicUI(false));
+      }
     }
+  }
+
+  if (ytId) {
+    if (audio && !audio.paused) audio.pause();
+    initYouTubePlayer(ytId);
+  } else if (musicCtrl.ytPlayer && typeof musicCtrl.ytPlayer.stopVideo === 'function') {
+    try { musicCtrl.ytPlayer.stopVideo(); } catch { /* ignore */ }
+    musicCtrl.ytReady = false;
   }
 }
 
@@ -730,7 +958,7 @@ function updateMusicUI(playing) {
   btn?.classList.toggle('playing', playing);
   btn?.classList.toggle('on', playing);
   btn?.setAttribute('aria-pressed', String(playing));
-  btn?.setAttribute('aria-label', playing ? 'Pause traditional wedding music' : 'Play traditional wedding music');
+  btn?.setAttribute('aria-label', playing ? 'Pause wedding music' : 'Play wedding music');
   if (label) label.textContent = playing ? 'Playing' : 'Music';
 }
 
@@ -752,26 +980,24 @@ function initMusicControls() {
 
   audio.volume = 0.55;
 
-  audio.addEventListener('play', () => updateMusicUI(true));
-  audio.addEventListener('pause', () => updateMusicUI(false));
+  audio.addEventListener('play', () => {
+    if (!isUsingYouTubeMusic()) updateMusicUI(true);
+  });
+  audio.addEventListener('pause', () => {
+    if (!isUsingYouTubeMusic()) updateMusicUI(false);
+  });
   audio.addEventListener('error', () => {
-    updateMusicUI(false);
-    showMusicTooltip('Unable to load audio file.');
+    if (!isUsingYouTubeMusic()) {
+      updateMusicUI(false);
+      showMusicTooltip('Unable to load audio file.');
+    }
   });
 
-  btn.addEventListener('click', async () => {
-    const title = state.config?.music?.title || 'Mangala Vadyam \u00b7 Bansuri & Santoor Melody';
-    if (audio.paused) {
-      try {
-        await audio.play();
-        showMusicTooltip(`Playing: ${title}`);
-      } catch {
-        updateMusicUI(false);
-        showMusicTooltip('Tap again to enable sound.');
-      }
+  btn.addEventListener('click', () => {
+    if (state.isPlayingMusic || musicCtrl.pendingPlay) {
+      pauseWeddingMusic({ showTip: true });
     } else {
-      audio.pause();
-      showMusicTooltip('Music paused');
+      playWeddingMusic({ onlyIfPaused: false, showTip: true });
     }
   });
 }

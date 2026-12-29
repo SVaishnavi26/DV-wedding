@@ -299,6 +299,8 @@ const server = http.createServer(async (req, res) => {
           audioUrl: customAudioExists
             ? `/uploads/audio/${encodeURIComponent(path.basename(cfg.music.customFile))}`
             : '/audio/wedding-melody.wav',
+          youtubeUrl: customAudioExists ? null : cfg.music?.youtubeUrl || null,
+          youtubeVideoId: customAudioExists ? null : cfg.music?.youtubeVideoId || null,
           isCustom: Boolean(customAudioExists),
         },
       });

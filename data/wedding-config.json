@@ -73,7 +73,9 @@
     "Looking forward to celebrating with you!"
   ],
   "music": {
-    "customFile": "wedding-music-1796711409935.mp3",
-    "title": "classical"
+    "customFile": null,
+    "title": "Vaa Kannamma BGM (Tamil Wedding Music)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=av0hTNoElCw",
+    "youtubeVideoId": "av0hTNoElCw"
   }
 }
